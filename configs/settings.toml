@@ -1,0 +1,11 @@
+# Draft and review rounds before a task escalates to human review.
+max_rounds = 3
+# Model calls the Answering Agent may make in one round before the task escalates.
+# A round that lists datasets, describes two, runs a few queries and an experiment and
+# submits takes about 8 calls, which leaves room for correcting rejected tool calls.
+max_turns_per_round = 20
+# Rows of a query result shown to the Answering Agent's model. Aggregated results usually
+# fit, and larger results show their shape and first rows.
+preview_rows = 20
+# Directory for task context JSON files, relative to the working directory.
+runs_dir = "runs"

@@ -1,0 +1,33 @@
+[project]
+name = "geoqa"
+version = "0.1.0"
+description = "Multi-agent question answering over an urban data lake"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.7",
+    "pandas>=2.2",
+    "geopandas>=1.0",
+    "shapely>=2.0",
+    "statsmodels>=0.14",
+    "anthropic>=2.8",
+    "openai>=3.50",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["geoqa*"]
+
+[tool.setuptools.package-data]
+"geoqa.answering" = ["prompts/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["live: calls real vendor APIs, costs money and needs secrets/api_keys.toml"]
+addopts = "-m 'not live'"

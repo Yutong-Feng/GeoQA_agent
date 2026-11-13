@@ -1,0 +1,7 @@
+# Copy this file to secrets/api_keys.toml and fill in real keys.
+# secrets/ is gitignored, so real keys never enter version control.
+anthropic = ""
+openai = ""
+xai = ""
+deepseek = ""
+dashscope = ""

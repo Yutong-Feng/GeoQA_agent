@@ -1,0 +1,78 @@
+# LLM profiles and role routing, read by geoqa/llm/config.py:load_llm_config.
+# Each profile names one model on one vendor. `key` is an entry in secrets/api_keys.toml,
+# and `options` is passed verbatim to every SDK call. docs/llm.md lists the source of each model ID.
+
+[roles]
+answering = "claude-flagship"
+
+# Anthropic, official SDK, Messages API.
+[profiles.claude-flagship]
+provider = "anthropic"
+model = "claude-opus-5-5"
+key = "anthropic"
+options = { max_tokens = 16000, thinking = { type = "adaptive" }, output_config = { effort = "high" }, betas = ["server-side-fallback-2026-07-01"], fallbacks = "default" }
+
+[profiles.claude-cheap]
+provider = "anthropic"
+model = "claude-haiku-5-5"
+key = "anthropic"
+options = { max_tokens = 16000, thinking = { type = "adaptive" }, output_config = { effort = "medium" } }
+
+# OpenAI, Responses API, so reasoning carries across turns without server-side storage.
+# max_output_tokens counts reasoning too, and OpenAI suggests leaving at least 25000 for it.
+[profiles.openai-flagship]
+provider = "openai_responses"
+model = "gpt-6.1-sol"
+key = "openai"
+options = { store = false, max_output_tokens = 32000, reasoning = { effort = "high" } }
+
+[profiles.openai-cheap]
+provider = "openai_responses"
+model = "gpt-5.6-luna"
+key = "openai"
+options = { store = false, max_output_tokens = 32000, reasoning = { effort = "medium" } }
+
+# xAI, Chat Completions. grok-4.7 reasons at its default effort and cannot turn reasoning off.
+[profiles.grok-flagship]
+provider = "openai_compat"
+model = "grok-4.7"
+key = "xai"
+base_url = "https://api.x.ai/v1"
+options = { max_completion_tokens = 16000 }
+
+[profiles.grok-cheap]
+provider = "openai_compat"
+model = "grok-4.3"
+key = "xai"
+base_url = "https://api.x.ai/v1"
+options = { max_completion_tokens = 16000 }
+
+# DeepSeek, Chat Completions. Thinking is on by default.
+[profiles.deepseek-flagship]
+provider = "openai_compat"
+model = "deepseek-v4-pro"
+key = "deepseek"
+base_url = "https://api.deepseek.com"
+options = { max_tokens = 16000 }
+
+[profiles.deepseek-cheap]
+provider = "openai_compat"
+model = "deepseek-flash"
+key = "deepseek"
+base_url = "https://api.deepseek.com"
+options = { max_tokens = 16000 }
+
+# Qwen on Alibaba Cloud Model Studio, Singapore region, whose keys only work on this endpoint.
+[profiles.qwen-flagship]
+provider = "openai_compat"
+model = "qwen3.8-max"
+key = "dashscope"
+base_url = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+options = { max_completion_tokens = 16000, extra_body = { enable_thinking = true } }
+
+[profiles.qwen-cheap]
+provider = "openai_compat"
+model = "qwen3.8-flash"
+key = "dashscope"
+base_url = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+options = { max_completion_tokens = 16000, extra_body = { enable_thinking = true } }
