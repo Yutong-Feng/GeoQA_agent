@@ -5,6 +5,7 @@ import os
 from fastapi import FastAPI, HTTPException
 
 from geoqa.contracts.data import DataRef, QuerySpec
+from .ask import AskRequest, ask_singapore
 from .service import DEFAULT_DATA, SingaporeDataAgent
 
 app = FastAPI(title="QTroute Singapore Data Agent")
@@ -57,3 +58,9 @@ def query(spec: QuerySpec):
 @app.post("/fetch")
 def fetch(ref: DataRef):
     return _wire(_call(agent.fetch, ref))
+
+
+@app.post("/ask")
+def ask(spec: AskRequest):
+    """Answer a natural-language question using QTroute's Singapore index."""
+    return ask_singapore(spec)
