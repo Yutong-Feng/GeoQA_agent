@@ -16,10 +16,25 @@ python3.13 -m venv .venv
 
 The source checkout includes a Singapore NEA rainfall snapshot from
 [data.gov.sg](https://data.gov.sg/datasets/d_53ffdaa97e48ce934cf92799d381f3b1/view),
-retrieved 2026-11-26. For additional datasets, set `QTROUTE_SINGAPORE_DATA_DIR`
-to a directory containing only the Singapore CSV and GeoJSON files you intend
-to serve, such as QTroute's `Benchmark/source_data` on your machine. The directory
-setting replaces the bundled sample. The client supplies catalog IDs, never file paths.
+retrieved 2026-11-26. By default only this dataset is exposed.
+
+## Configure additional Singapore datasets
+
+Use an existing QTroute Singapore data directory and a TOML catalog:
+
+```bash
+export QTROUTE_SINGAPORE_DATA_DIR="/path/to/Benchmark/source_data"
+export QTROUTE_SINGAPORE_CATALOG="$PWD/geoqa/data_agent/catalog.example.toml"
+.venv/bin/uvicorn geoqa.data_agent.api:app --host 127.0.0.1 --port 8080
+```
+
+Each `[datasets.<id>]` entry registers one file relative to the data directory.
+Add entries for Singapore CSV or GeoJSON sources you intend to serve. A dataset
+can declare `description`, `time_field`, `time_format`, and per-field `units`.
+Clients use the catalog ID. The server rejects files outside the configured
+directory. Restart the service when you change the catalog. The example
+catalog opens rainfall, fire stations and planning region boundaries when
+those files are present.
 
 | Interface | Purpose |
 | --- | --- |
@@ -46,3 +61,8 @@ use WGS84 GeoJSON. Python callers can instantiate
 The bundled data is a small example. The adapter exposes a structured data
 interface. QTroute's question answering UI, query tree, JEV and model weights
 are outside this integration.
+
+For a time window, include `"time_window":{"start":"2024-01-01T00:00:00","end":"2025-01-01T00:00:00"}`
+in the rainfall query. For vector data, set `spatial` to an object with
+`predicate` (`within` or `intersects`), a GeoJSON `geometry`, and its `crs`.
+Use `GET /datasets/{dataset}` to check the actual fields before filtering.

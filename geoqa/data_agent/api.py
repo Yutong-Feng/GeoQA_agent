@@ -8,7 +8,10 @@ from geoqa.contracts.data import DataRef, QuerySpec
 from .service import DEFAULT_DATA, SingaporeDataAgent
 
 app = FastAPI(title="QTroute Singapore Data Agent")
-agent = SingaporeDataAgent(os.getenv("QTROUTE_SINGAPORE_DATA_DIR", str(DEFAULT_DATA)))
+agent = SingaporeDataAgent(
+    os.getenv("QTROUTE_SINGAPORE_DATA_DIR", str(DEFAULT_DATA)),
+    config_path=os.getenv("QTROUTE_SINGAPORE_CATALOG") or None,
+)
 
 
 def _call(operation, argument):
