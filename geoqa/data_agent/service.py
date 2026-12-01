@@ -4,6 +4,7 @@ import hashlib
 from io import BytesIO
 from pathlib import Path
 import operator
+import tomllib
 
 import geopandas as gpd
 import pandas as pd
@@ -19,22 +20,35 @@ OPS = {"==": operator.eq, "!=": operator.ne, "<": operator.lt, "<=": operator.le
 
 
 class SingaporeDataAgent:
-    def __init__(self, root=DEFAULT_DATA):
-        self.root = Path(root).resolve()
+    def __init__(self, root=DEFAULT_DATA, config_path=None):
+        self.root = Path(root).resolve(strict=True)
         self.sources = {}
-        for path in sorted(self.root.iterdir()):
-            if path.suffix.lower() not in {".csv", ".geojson"} or path.is_symlink() or not path.is_file():
-                continue
-            if path.stem.endswith("_manifest"):
-                continue
-            if path.stem in self.sources:
-                raise ValueError(f"Duplicate dataset ID: {path.stem}")
-            self.sources[path.stem] = path
+        self.metadata = {}
+        if config_path:
+            with Path(config_path).open("rb") as handle:
+                entries = tomllib.load(handle)["datasets"]
+        else:
+            entries = {
+                RAINFALL: {
+                    "file": RAINFALL + ".csv",
+                    "description": "Singapore NEA monthly highest daily rainfall",
+                    "time_field": "month", "time_format": "%Y-%m",
+                    "units": {"maximum_rainfall_in_a_day": "mm"},
+                },
+            }
+        for name, info in entries.items():
+            path = (self.root / info["file"]).resolve(strict=True)
+            if not path.is_relative_to(self.root) or not path.is_file():
+                raise ValueError(f"Dataset {name!r} must refer to a file inside the data directory.")
+            if path.suffix.lower() not in {".csv", ".geojson"}:
+                raise ValueError(f"Unsupported source format for {name!r}.")
+            self.sources[name] = path
+            self.metadata[name] = info
 
     def _info(self, name):
         path = self.sources[name]
         return DatasetInfo(name=name, kind="vector" if path.suffix.lower() == ".geojson" else "table",
-                           description=name.replace("_", " "))
+                           description=self.metadata[name].get("description", name.replace("_", " ")))
 
     def catalog(self):
         return [self._info(name) for name in self.sources]
@@ -46,10 +60,9 @@ class SingaporeDataAgent:
             frame = gpd.read_file(BytesIO(content), driver="GeoJSON")
         else:
             frame = pd.read_csv(BytesIO(content))
-            if name == RAINFALL:
-                frame["month"] = pd.to_datetime(frame["month"], format="%Y-%m")
-                frame["maximum_rainfall_in_a_day"] = pd.to_numeric(
-                    frame["maximum_rainfall_in_a_day"], errors="raise")
+        info = self.metadata[name]
+        if field := info.get("time_field"):
+            frame[field] = pd.to_datetime(frame[field], format=info.get("time_format"))
         return path.name, content, frame
 
     def describe(self, dataset):
@@ -57,9 +70,9 @@ class SingaporeDataAgent:
         geo = isinstance(frame, gpd.GeoDataFrame)
         return DatasetSchema(**self._info(dataset).model_dump(), fields=[
             FieldInfo(name=field, dtype=str(dtype),
-                      unit="mm" if dataset == RAINFALL and field == "maximum_rainfall_in_a_day" else None)
+                      unit=self.metadata[dataset].get("units", {}).get(field))
             for field, dtype in frame.dtypes.items()
-        ], time_field="month" if dataset == RAINFALL else None,
+        ], time_field=self.metadata[dataset].get("time_field"),
            crs=frame.crs.to_string() if geo else None,
            bounds=tuple(frame.total_bounds) if geo and len(frame) else None)
 
@@ -77,15 +90,15 @@ class SingaporeDataAgent:
             raise ValueError("Reference does not match the current source snapshot.")
         return QueryResult(ref=ref, frame=self._select(frame, ref.spec))
 
-    @staticmethod
-    def _id(spec, content):
+    def _id(self, spec, content):
         import json
         fingerprint = hashlib.sha256(content)
-        fingerprint.update(json.dumps(spec.model_dump(mode="json"), sort_keys=True).encode())
+        fingerprint.update(json.dumps({
+            "spec": spec.model_dump(mode="json"), "dataset_config": self.metadata[spec.dataset],
+        }, sort_keys=True).encode())
         return fingerprint.hexdigest()
 
-    @staticmethod
-    def _select(frame, spec):
+    def _select(self, frame, spec):
         fields = {*spec.fields, *spec.group_by, *spec.aggregate, *(f.field for f in spec.filters)}
         if unknown := fields - set(frame.columns):
             raise ValueError(f"Unknown fields: {sorted(unknown)}")
@@ -96,12 +109,14 @@ class SingaporeDataAgent:
                 value = pd.to_datetime(value)
             frame = frame.loc[OPS[condition.op](col, value)]
         if spec.time_window:
-            if spec.dataset != RAINFALL:
+            field = self.metadata[spec.dataset].get("time_field")
+            if not field:
                 raise ValueError("This dataset has no declared time field.")
             start, end = spec.time_window.start, spec.time_window.end
-            if start.tzinfo is not None:
-                raise ValueError("Rainfall months are timezone-naive.")
-            frame = frame.loc[(frame["month"] >= start) & (frame["month"] < end)]
+            col = frame[field]
+            if (start.tzinfo is None) != (col.dt.tz is None):
+                raise ValueError("Time window and source field disagree on timezone awareness.")
+            frame = frame.loc[(col >= start) & (col < end)]
         if spec.spatial:
             if not isinstance(frame, gpd.GeoDataFrame):
                 raise ValueError("This dataset has no geometry.")
