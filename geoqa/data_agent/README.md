@@ -1,9 +1,16 @@
-# QTroute Singapore Data Agent
+# QTroute Singapore Data Agent adapter
 
 A backend adapter for the GeoQA `DataAgent` contract. It reads files from the
 QTroute Singapore data collection and provides catalog, schema, query, and
 provenance replay. It also forwards natural-language questions to a QTroute
 backend with the Singapore runtime loaded. Model credentials stay in QTroute.
+
+The structured `catalog` / `describe` / `query` / `fetch` methods implement
+GeoQA's in-process `DataAgent` protocol. The HTTP `POST /ask` route is a
+separate convenience proxy to QTroute's answer service; it is not a method of
+the `DataAgent` protocol and does not run GeoQA's Answering → Validate quality
+gate. Use `geoqa.pipeline.answer_question` with the GeoQA agents when a
+quality-gated GeoQA answer is required.
 
 ## Run locally
 
@@ -15,9 +22,10 @@ python3.13 -m venv .venv
 .venv/bin/uvicorn geoqa.data_agent.api:app --host 127.0.0.1 --port 8080
 ```
 
-The source checkout includes a Singapore NEA rainfall snapshot from
+The source checkout includes a small Singapore NEA rainfall snapshot from
 [data.gov.sg](https://data.gov.sg/datasets/d_53ffdaa97e48ce934cf92799d381f3b1/view),
-retrieved 2026-11-26. By default only this dataset is exposed.
+retrieved 2026-11-26. By default only this dataset is exposed. This sample is
+for exercising the adapter; it is not the full QTroute Singapore corpus.
 
 ## Configure additional Singapore datasets
 
@@ -34,8 +42,9 @@ Add entries for Singapore CSV or GeoJSON sources you intend to serve. A dataset
 can declare `description`, `time_field`, `time_format`, and per-field `units`.
 Clients use the catalog ID. The server rejects files outside the configured
 directory. Restart the service when you change the catalog. The example
-catalog opens rainfall, fire stations and planning region boundaries when
-those files are present.
+catalog registers rainfall, fire stations, and planning region boundaries.
+The latter two appear only when those actual files exist in the configured
+directory; the catalog does not generate or substitute missing data.
 
 | Interface | Purpose |
 | --- | --- |
@@ -60,9 +69,11 @@ use WGS84 GeoJSON. Python callers can instantiate
 `geoqa.data_agent.service.SingaporeDataAgent` and receive the native GeoQA
 `QueryResult` with its DataFrame or GeoDataFrame.
 
-The bundled data is a small example. The adapter exposes a structured data
-interface. QTroute's question answering UI, query tree, JEV and model weights
-are outside this integration.
+The bundled data is a small example. Structured queries read the files
+configured for this adapter. The `/ask` route forwards to the separately
+running QTroute backend, where the Singapore description tree, source data,
+JEV, and model service are configured; none of those backend assets are copied
+into this repository by the proxy.
 
 For a time window, include `"time_window":{"start":"2024-01-01T00:00:00","end":"2025-01-01T00:00:00"}`
 in the rainfall query. For vector data, set `spatial` to an object with
@@ -71,8 +82,11 @@ Use `GET /datasets/{dataset}` to check the actual fields before filtering.
 
 ## Ask a question in natural language
 
-Start QTroute and confirm its `GET /api/v1/datasets` lists `singapore`. Configure
-the adapter with the base URL reachable from its process, then restart it:
+Start a current QTroute backend and confirm its `GET /api/v1/datasets` lists
+`singapore`. Configure the adapter with the base URL reachable from its
+process, then restart it. The request forwards to the backend's
+`POST /api/v1/query`, fixes `dataset_id` to `singapore` and `region` to
+`Singapore`, and leaves provider credentials on the QTroute server:
 
 ```bash
 export QTROUTE_BACKEND_URL=http://127.0.0.1:18080
@@ -84,8 +98,9 @@ curl -X POST http://127.0.0.1:8080/ask -H 'Content-Type: application/json' \
   -d '{"question":"What fire stations are in central Singapore?","mode":"fast"}'
 ```
 
-Only `question` is required. `mode` accepts `fast` or `report`. The adapter fixes
-the dataset and region to Singapore. The response is QTroute's query JSON,
-including its answer, query ID, and evidence report. The local TOML catalog
-controls the adapter's structured `/query` endpoint. The Singapore description
-tree and sources used by `/ask` are configured on the QTroute backend.
+Only `question` is required. `mode` accepts `fast` or `report`. The adapter
+returns the backend's real query JSON, including its answer, query ID, and
+evidence report. A backend timeout is returned as HTTP 504; unavailable or
+invalid upstream responses are returned as 502/503 errors. The local TOML
+catalog controls the structured `/query` endpoint, while the Singapore
+description tree and source files used by `/ask` are configured on QTroute.

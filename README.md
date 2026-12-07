@@ -44,3 +44,13 @@ tests/
 secrets/            API keys, gitignored
 runs/               saved task contexts, gitignored
 ```
+
+## QTroute Singapore Data Agent
+
+`geoqa/data_agent/` provides a Singapore implementation of GeoQA's structured
+`DataAgent` contract and an optional HTTP adapter. Its `/query` and `/fetch`
+routes implement explicit, provenance-bearing data access. Its `/ask` route is
+a separate proxy to a running QTroute Singapore backend; it does not replace
+the GeoQA `Answering → Validate` quality-gated pipeline. See
+[`geoqa/data_agent/README.md`](geoqa/data_agent/README.md) for the catalog,
+configuration, and endpoints.
