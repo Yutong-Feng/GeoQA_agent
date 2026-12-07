@@ -27,6 +27,42 @@ The source checkout includes a small Singapore NEA rainfall snapshot from
 retrieved 2026-11-26. By default only this dataset is exposed. This sample is
 for exercising the adapter; it is not the full QTroute Singapore corpus.
 
+## Where to obtain the real Singapore source files
+
+The public [Windmi1l/geoanswer dataset on Hugging Face](https://huggingface.co/datasets/Windmi1l/geoanswer)
+contains Singapore question files and a `source_data/` directory. It is a
+download/distribution location; this adapter does **not** fetch files from
+Hugging Face at runtime. Download the files onto the machine that runs the
+adapter, then point `QTROUTE_SINGAPORE_DATA_DIR` at the downloaded directory:
+
+```bash
+hf download Windmi1l/geoanswer --repo-type dataset \
+  --include 'source_data/*' --local-dir /srv/qtroute-data
+export QTROUTE_SINGAPORE_DATA_DIR=/srv/qtroute-data/source_data
+```
+
+Install and authenticate the Hugging Face CLI first if needed (`hf auth login`).
+The Hugging Face snapshot currently includes `fire_stations.geojson` and
+`master_plan_2025_planning_area_boundary.geojson`, which match the example
+catalog below. The example catalog only exposes files that are actually
+present in that downloaded snapshot.
+
+For authoritative source pages and direct downloads, use the original
+Singapore Government open-data records:
+
+| Source | Official data page |
+| --- | --- |
+| SCDF fire station locations | [Fire Stations](https://data.gov.sg/datasets/d_5d3d2c4f3556edb5d8c995f42e603b24/view) |
+| URA Master Plan 2025 planning area boundaries | [Master Plan 2025 Planning Area Boundary (No Sea)](https://data.gov.sg/datasets/d_2cc750190544007400b2cfd5d7f53209/view) |
+| NEA monthly highest daily rainfall | [Monthly Highest Daily Total](https://data.gov.sg/datasets/d_53ffdaa97e48ce934cf92799d381f3b1/view) |
+
+The rainfall example bundled in this repository is a small snapshot; it is not
+currently included in the Hugging Face `source_data/` listing, so obtain an
+updated copy from its official data.gov.sg page if you need current values.
+The adapter reads local CSV/GeoJSON files from its configured directory; it
+does not call Hugging Face, data.gov.sg, or a hosted model service while
+answering structured `/query` requests.
+
 ## Configure additional Singapore datasets
 
 Use an existing QTroute Singapore data directory and a TOML catalog:
@@ -42,9 +78,8 @@ Add entries for Singapore CSV or GeoJSON sources you intend to serve. A dataset
 can declare `description`, `time_field`, `time_format`, and per-field `units`.
 Clients use the catalog ID. The server rejects files outside the configured
 directory. Restart the service when you change the catalog. The example
-catalog registers rainfall, fire stations, and planning region boundaries.
-The latter two appear only when those actual files exist in the configured
-directory; the catalog does not generate or substitute missing data.
+catalog registers fire stations and planning area boundaries. The catalog
+does not generate or substitute missing data.
 
 | Interface | Purpose |
 | --- | --- |
@@ -69,8 +104,8 @@ use WGS84 GeoJSON. Python callers can instantiate
 `geoqa.data_agent.service.SingaporeDataAgent` and receive the native GeoQA
 `QueryResult` with its DataFrame or GeoDataFrame.
 
-The bundled data is a small example. Structured queries read the files
-configured for this adapter. The `/ask` route forwards to the separately
+The bundled rainfall data is a small example. Structured queries read the
+files configured for this adapter. The `/ask` route forwards to the separately
 running QTroute backend, where the Singapore description tree, source data,
 JEV, and model service are configured; none of those backend assets are copied
 into this repository by the proxy.

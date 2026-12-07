@@ -1,14 +1,7 @@
-[datasets.rainfall_monthly_highest_daily_total]
-file = "rainfall_monthly_highest_daily_total.csv"
-description = "Singapore NEA monthly highest daily rainfall"
-time_field = "month"
-time_format = "%Y-%m"
-units = { maximum_rainfall_in_a_day = "mm" }
-
 [datasets.fire_stations]
 file = "fire_stations.geojson"
 description = "Singapore fire station locations"
 
-[datasets.master_plan_2025_region_boundary]
-file = "master_plan_2025_region_boundary.geojson"
-description = "Singapore Master Plan 2025 region boundaries"
+[datasets.master_plan_2025_planning_area_boundary]
+file = "master_plan_2025_planning_area_boundary.geojson"
+description = "Singapore Master Plan 2025 planning area boundaries"
