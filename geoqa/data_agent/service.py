@@ -28,14 +28,22 @@ class SingaporeDataAgent:
             with Path(config_path).open("rb") as handle:
                 entries = tomllib.load(handle)["datasets"]
         else:
-            entries = {
-                RAINFALL: {
-                    "file": RAINFALL + ".csv",
-                    "description": "Singapore NEA monthly highest daily rainfall",
-                    "time_field": "month", "time_format": "%Y-%m",
-                    "units": {"maximum_rainfall_in_a_day": "mm"},
-                },
-            }
+            entries = {}
+            for path in sorted(self.root.rglob("*")):
+                if not path.is_file() or path.suffix.lower() not in {".csv", ".geojson"}:
+                    continue
+                relative_path = path.relative_to(self.root)
+                dataset_id = relative_path.with_suffix("").as_posix().replace("/", "__")
+                entries[dataset_id] = {
+                    "file": relative_path.as_posix(),
+                    "description": path.stem.replace("_", " "),
+                }
+                if path.name == f"{RAINFALL}.csv":
+                    entries[dataset_id].update({
+                        "description": "Singapore NEA monthly highest daily rainfall",
+                        "time_field": "month", "time_format": "%Y-%m",
+                        "units": {"maximum_rainfall_in_a_day": "mm"},
+                    })
         for name, info in entries.items():
             path = (self.root / info["file"]).resolve(strict=True)
             if not path.is_relative_to(self.root) or not path.is_file():

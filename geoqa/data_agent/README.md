@@ -24,8 +24,11 @@ python3.13 -m venv .venv
 
 The source checkout includes a small Singapore NEA rainfall snapshot from
 [data.gov.sg](https://data.gov.sg/datasets/d_53ffdaa97e48ce934cf92799d381f3b1/view),
-retrieved 2026-11-26. By default only this dataset is exposed. This sample is
-for exercising the adapter; it is not the full QTroute Singapore corpus.
+retrieved 2026-11-26. When using the bundled directory, only this sample is
+exposed. If `QTROUTE_SINGAPORE_DATA_DIR` points at a different directory and
+no catalog is provided, the adapter discovers all CSV and GeoJSON files under
+that directory. This sample is for exercising the adapter; it is not the full
+QTroute Singapore corpus.
 
 ## Where to obtain the real Singapore source files
 
@@ -42,10 +45,11 @@ export QTROUTE_SINGAPORE_DATA_DIR=/srv/qtroute-data/source_data
 ```
 
 Install and authenticate the Hugging Face CLI first if needed (`hf auth login`).
-The Hugging Face snapshot currently includes `fire_stations.geojson` and
-`master_plan_2025_planning_area_boundary.geojson`, which match the example
-catalog below. The example catalog only exposes files that are actually
-present in that downloaded snapshot.
+Without an explicit catalog, all supported CSV and GeoJSON files in the
+downloaded directory are discoverable through the Data Agent endpoints.
+The current `source_data/` snapshot contains 138 supported source files.
+Structured `/query` reads those local files; natural-language `/ask` and
+`/ask/stream` use QTroute's Singapore description tree and query pipeline.
 
 For authoritative source pages and direct downloads, use the original
 Singapore Government open-data records:
@@ -65,20 +69,21 @@ answering structured `/query` requests.
 
 ## Configure additional Singapore datasets
 
-Use an existing QTroute Singapore data directory and a TOML catalog:
+Use an existing QTroute Singapore data directory. Automatic discovery needs no catalog:
 
 ```bash
 export QTROUTE_SINGAPORE_DATA_DIR="/path/to/Benchmark/source_data"
-export QTROUTE_SINGAPORE_CATALOG="$PWD/geoqa/data_agent/catalog.example.toml"
 .venv/bin/uvicorn geoqa.data_agent.api:app --host 127.0.0.1 --port 8080
 ```
 
-Each `[datasets.<id>]` entry registers one file relative to the data directory.
-Add entries for Singapore CSV or GeoJSON sources you intend to serve. A dataset
-can declare `description`, `time_field`, `time_format`, and per-field `units`.
-Clients use the catalog ID. The server rejects files outside the configured
-directory. Restart the service when you change the catalog. The example
-catalog registers fire stations and planning area boundaries. The catalog
+Without `QTROUTE_SINGAPORE_CATALOG`, every CSV and GeoJSON file under that
+directory is registered automatically and is available from `GET /datasets`,
+`POST /query`, and `POST /fetch`. To assign curated dataset IDs and extra
+metadata, set `QTROUTE_SINGAPORE_CATALOG` to a TOML catalog. Each
+`[datasets.<id>]` entry registers one existing file relative to the data
+directory and can declare `description`, `time_field`, `time_format`, and
+per-field `units`. The server rejects files outside the configured directory.
+The example catalog registers fire stations and planning area boundaries; it
 does not generate or substitute missing data.
 
 | Interface | Purpose |

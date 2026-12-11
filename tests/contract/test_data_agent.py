@@ -6,6 +6,7 @@ import pytest
 from shapely.geometry import box, mapping
 
 from geoqa.contracts.data import DatasetSchema, QuerySpec, SpatialFilter, TimeWindow
+from geoqa.data_agent.service import SingaporeDataAgent
 
 
 def _dataset(agent, kind: str | None = None, need_time: bool = False) -> DatasetSchema:
@@ -52,6 +53,18 @@ def test_unknown_field_raises_value_error(data_agent):
     name = data_agent.catalog()[0].name
     with pytest.raises(ValueError):
         data_agent.query(QuerySpec(dataset=name, fields=["__no_such_field__"]))
+
+
+def test_unconfigured_source_directory_discovers_supported_files(tmp_path):
+    (tmp_path / "records.csv").write_text("name,count\na,2\n", encoding="utf-8")
+    (tmp_path / "places.geojson").write_text(
+        '{"type":"FeatureCollection","features":[]}', encoding="utf-8"
+    )
+    (tmp_path / "notes.txt").write_text("not a dataset", encoding="utf-8")
+
+    agent = SingaporeDataAgent(root=tmp_path)
+
+    assert {item.name for item in agent.catalog()} == {"places", "records"}
 
 
 def test_vector_results_carry_the_declared_crs(data_agent):
