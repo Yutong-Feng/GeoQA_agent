@@ -87,6 +87,7 @@ does not generate or substitute missing data.
 | `GET /datasets` | Singapore dataset catalog |
 | `GET /datasets/{dataset}` | Fields and supported time or spatial metadata |
 | `POST /ask` | Ask a natural-language question against QTroute Singapore |
+| `POST /ask/stream` | Forward QTroute query-tree and execution events as SSE |
 | `POST /query` | Run a GeoQA QuerySpec |
 | `POST /fetch` | Replay a DataRef against the matching source snapshot |
 | `GET /docs` | Interactive API documentation |
@@ -139,3 +140,13 @@ evidence report. A backend timeout is returned as HTTP 504; unavailable or
 invalid upstream responses are returned as 502/503 errors. The local TOML
 catalog controls the structured `/query` endpoint, while the Singapore
 description tree and source files used by `/ask` are configured on QTroute.
+
+To receive the same live query-tree and node execution events exposed by the
+local QTroute backend, use `/ask/stream` with the same JSON request. The adapter
+forwards the upstream SSE frames unchanged, including the final result event:
+
+```bash
+curl -N -X POST http://127.0.0.1:8080/ask/stream \
+  -H 'Content-Type: application/json' -H 'Accept: text/event-stream' \
+  -d '{"question":"What fire stations are in central Singapore?","mode":"fast"}'
+```

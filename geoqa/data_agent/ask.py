@@ -1,6 +1,7 @@
 """Forward natural-language requests to QTroute's Singapore runtime."""
 import json
 import os
+from http.client import HTTPResponse
 from typing import Literal
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -17,7 +18,7 @@ class AskRequest(BaseModel):
     mode: Literal["fast", "report"] = "fast"
 
 
-def ask_singapore(spec: AskRequest) -> dict:
+def _upstream_request(spec: AskRequest, *, stream: bool) -> Request:
     base = os.getenv("QTROUTE_BACKEND_URL", "").strip().rstrip("/")
     if not base:
         raise HTTPException(503, "Configure QTROUTE_BACKEND_URL to use natural-language search.")
@@ -30,14 +31,20 @@ def ask_singapore(spec: AskRequest) -> dict:
         "region": "Singapore",
         "mode": spec.mode,
     }
-    request = Request(
-        base + "/api/v1/query", method="POST",
+    path = "/api/v1/query/stream?include_result=true" if stream else "/api/v1/query"
+    return Request(
+        base + path, method="POST",
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "text/event-stream" if stream else "application/json",
+        },
     )
+
+
+def _open_upstream(request: Request) -> HTTPResponse:
     try:
-        with urlopen(request, timeout=600) as response:
-            result = json.load(response)
+        return urlopen(request, timeout=600)
     except HTTPError as exc:
         if exc.code == 404:
             raise HTTPException(503, "QTroute has not loaded its Singapore dataset runtime.") from exc
@@ -46,6 +53,25 @@ def ask_singapore(spec: AskRequest) -> dict:
         raise HTTPException(504, "QTroute did not finish the query within the HTTP timeout.") from exc
     except (URLError, ValueError, OSError) as exc:
         raise HTTPException(502, "QTroute is unreachable or returned invalid JSON.") from exc
+
+
+def ask_singapore(spec: AskRequest) -> dict:
+    request = _upstream_request(spec, stream=False)
+    with _open_upstream(request) as response:
+        try:
+            result = json.load(response)
+        except (ValueError, OSError) as exc:
+            raise HTTPException(502, "QTroute returned invalid JSON.") from exc
     if not isinstance(result, dict) or result.get("dataset_id") != "singapore" or not isinstance(result.get("answer"), str):
         raise HTTPException(502, "QTroute returned an invalid Singapore query result.")
     return result
+
+
+def stream_singapore(spec: AskRequest) -> HTTPResponse:
+    """Open QTroute's native SSE response for transparent event forwarding."""
+    response = _open_upstream(_upstream_request(spec, stream=True))
+    content_type = response.headers.get_content_type()
+    if content_type != "text/event-stream":
+        response.close()
+        raise HTTPException(502, "QTroute returned a non-SSE response for the streaming query.")
+    return response

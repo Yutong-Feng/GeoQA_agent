@@ -3,9 +3,10 @@ import json
 import os
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
 
 from geoqa.contracts.data import DataRef, QuerySpec
-from .ask import AskRequest, ask_singapore
+from .ask import AskRequest, ask_singapore, stream_singapore
 from .service import DEFAULT_DATA, SingaporeDataAgent
 
 app = FastAPI(title="QTroute Singapore Data Agent")
@@ -64,3 +65,22 @@ def fetch(ref: DataRef):
 def ask(spec: AskRequest):
     """Answer a natural-language question using QTroute's Singapore index."""
     return ask_singapore(spec)
+
+
+@app.post("/ask/stream")
+def ask_stream(spec: AskRequest):
+    """Forward QTroute's native query-tree and execution SSE events."""
+    upstream = stream_singapore(spec)
+
+    def events():
+        try:
+            while chunk := upstream.readline():
+                yield chunk
+        finally:
+            upstream.close()
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
