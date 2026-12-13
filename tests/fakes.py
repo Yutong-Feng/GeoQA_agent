@@ -32,9 +32,12 @@ class FakeDataAgent:
 
     @classmethod
     def from_fixtures(cls) -> "FakeDataAgent":
-        """Builds the agent over `tests/fixtures`: monthly traffic per district, and subway stations."""
+        """Builds the agent over `tests/fixtures`: traffic, stations, knowledge-base chunks, kindergartens and planning areas."""
         traffic = pd.read_csv(FIXTURES / "traffic.csv", parse_dates=["recorded_at"], dtype={"district": str})
         stations = gpd.read_file(FIXTURES / "stations.geojson")
+        chunks = pd.read_csv(FIXTURES / "urban_chunks.csv")
+        kindergartens = gpd.read_file(FIXTURES / "kindergartens.geojson", columns=["object_id", "name", "postal_code"])
+        areas = gpd.read_file(FIXTURES / "planning_areas.geojson")
         return cls({
             "traffic": (
                 _schema("traffic", "Monthly traffic counts per district", traffic,
@@ -44,6 +47,26 @@ class FakeDataAgent:
             "stations": (
                 _schema("stations", "Subway stations with ridership", stations, {"daily_riders": "riders/day"}),
                 stations, "stations.geojson",
+            ),
+            "urban_chunks": (
+                _schema("urban_chunks",
+                        "Synthetic text chunks of an urban knowledge base, one row per chunk. "
+                        "has_kindergartens_label marks chunks whose text holds the [Kindergartens] label. "
+                        "A chunk is a passage of text, so one facility can appear in several chunks.",
+                        chunks, {}),
+                chunks, "urban_chunks.csv",
+            ),
+            "kindergartens": (
+                _schema("kindergartens",
+                        "Kindergarten listings from data.gov.sg, one row per listing. The same kindergarten "
+                        "can be listed more than once, under the same or a different name.",
+                        kindergartens, {}),
+                kindergartens, "kindergartens.geojson",
+            ),
+            "planning_areas": (
+                _schema("planning_areas", "URA Master Plan 2019 planning area boundaries for three areas",
+                        areas, {}),
+                areas, "planning_areas.geojson",
             ),
         })
 

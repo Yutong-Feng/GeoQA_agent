@@ -1,0 +1,1113 @@
+[
+ {
+  "number": 1,
+  "id": "SGGEO-001",
+  "task_type": "nearest_feature",
+  "question": "My family is meeting me at Gardens by the Bay after work. Which MRT exit is closest to the attraction pin, and how far is it in a straight line?",
+  "answer": "**Closest MRT exit (measured):** **Bayfront MRT Station — Exit B**, at about **435.5 m straight-line** from the Gardens by the Bay attraction pin.\n\nMeasured details:\n- Attraction anchor: `PAGETITLE = \"Gardens by the Bay\"` (`OBJECTID_1` 997), lon/lat **103.863613, 1.282** in `tourist_attractions.geojson`.\n- Nearest exit record: **BAYFRONT MRT STATION / Exit B** (`OBJECTID` 25004), lon/lat **103.859759, 1.282705** in `lta_mrt_station_exit_geojson.geojson`.\n- Distance: **435.536 m**, computed with **WGS84 Haversine great-circle distance**.\n- Ranking scope: this was the rank‑1 result against all **613** MRT exit points in the inspected LTA snapshot; the evidence returned this top candidate.\n\nCaveats:\n- This is a **straight-line** distance only — not a walking/pedestrian or road-network route, so actual walking distance will likely be longer.\n- The two coordinates come from **separate source snapshots**: the attraction record was last modified 2015‑10‑19 (file-level update 2018‑06‑19), while the exit record carries LTA update timestamp 2025‑12‑02. I have not verified that the attraction pin and the station exit refer to the same current physical layout beyond these coordinate measurements.",
+  "reference": "The nearest mapped lta mrt station exit (geojson) to Gardens by the Bay is BAYFRONT MRT STATION, EXIT_CODE Exit B, about 436 m in a straight line.",
+  "matches_reference": true,
+  "report": {
+   "passed": true,
+   "score": null,
+   "issues": [],
+   "question": {
+    "purpose": "contemporary_inference",
+    "measure": "MRT exit with minimal straight-line distance, and that distance",
+    "controls": [
+     "Gardens by the Bay attraction pin"
+    ],
+    "extent": "Singapore",
+    "time": "now",
+    "conditions": []
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c3",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "claim:c1",
+      "claim:c2",
+      "claim:c3",
+      "k4"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c1",
+     "kind": "claim",
+     "statement": "c1",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c2",
+     "kind": "claim",
+     "statement": "c2",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c3",
+     "kind": "claim",
+     "statement": "c3",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c3",
+     "combine": "all",
+     "children": [
+      "k3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k1",
+     "kind": "check",
+     "statement": "Recomputing the ranking does not give BAYFRONT MRT STATION Exit B as the  nearest exit.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k2",
+     "kind": "check",
+     "statement": "The stated 435.5 m is not within 5% or 25 m of the recomputed distance.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k3",
+     "kind": "check",
+     "statement": "The anchor record is not at the stated coordinates.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "condition",
+     "claim_id": "c3",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k4",
+     "kind": "check",
+     "statement": "The answer calls the distance straight-line and not a walking route, as the question needs.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  },
+  "evidence": {
+   "c1": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "Gardens by the Bay"
+      }
+     ]
+    },
+    {
+     "dataset": "lta_mrt_station_exit_geojson"
+    }
+   ],
+   "c2": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "Gardens by the Bay"
+      }
+     ]
+    },
+    {
+     "dataset": "lta_mrt_station_exit_geojson"
+    }
+   ],
+   "c3": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "Gardens by the Bay"
+      }
+     ]
+    }
+   ]
+  },
+  "claims": [
+   {
+    "claim_id": "c1",
+    "statement": "The nearest MRT exit to the Gardens by the Bay pin is Bayfront MRT Station Exit B.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c2",
+    "statement": "Exit B is about 435.5 m from the pin in a straight line.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c3",
+    "statement": "The Gardens by the Bay pin lies at lon/lat 103.863613, 1.282.",
+    "evidence": []
+   }
+  ]
+ },
+ {
+  "number": 7,
+  "id": "SGGEO-007",
+  "task_type": "nearest_feature",
+  "question": "We’re planning a visit to Fort Canning Park. Which MRT exit is nearest to the park location on the map? Please don’t estimate walking time.",
+  "answer": "**Nearest MRT station exit to the Fort Canning Park map point: Dhoby Ghaut MRT Station, Exit A — straight-line distance ≈ 284.7 m.**\n\nWhat this is based on (measured facts):\n- **Park anchor:** Fort Canning Park appears once in the parks dataset (single matched row, OBJECTID 120073), represented as one point at lon/lat [103.846609328737, 1.295890735425007]. Its uniqueness is a coordinate-uniqueness classification, not a verified physical-entity identity claim.\n- **Candidate set:** all 613 MRT station exit point features in the LTA exit GeoJSON.\n- **Distance method:** WGS84 Haversine great-circle (straight-line) distance between the park point and each exit point. The nearest result returned is record 88 — DHOBY GHAUT MRT STATION, Exit A, at [103.84678797178553, 1.2984450920481716], 284.73 m from the anchor (rank 1 of the candidates computed).\n\nLimitations to keep in mind:\n- This is a **straight-line distance from a single mapped park point**, not a pedestrian or road-network route, so it does not reflect the actual walking path or which park entrance you'd use. No walking time is estimated, as you requested.\n- Only the single nearest exit is reported here; the query did not return further-ranked exits, so relative ordering beyond rank 1 is unavailable.\n- Exit names/station names are labels from the source data; they are not independently verified building or facility identities.",
+  "reference": "The nearest mapped lta mrt station exit (geojson) to Fort Canning Park is FORT CANNING MRT STATION, EXIT_CODE Exit B, about 334 m in a straight line.",
+  "matches_reference": false,
+  "report": {
+   "passed": false,
+   "score": null,
+   "issues": [
+    {
+     "claim_id": null,
+     "category": "coverage",
+     "detail": "The question's place has more than one official map point, and they give different nearest exits. The answer fixes one point without naming the other or saying the result depends on the choice.",
+     "level": "information",
+     "route": null
+    }
+   ],
+   "question": {
+    "purpose": "contemporary_inference",
+    "measure": "MRT exit with minimal straight-line distance",
+    "controls": [
+     "Fort Canning Park map point"
+    ],
+    "extent": "Singapore",
+    "time": "now",
+    "conditions": []
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "UNKNOWN"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "UNKNOWN",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c1",
+      "c2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "anchor",
+     "kind": "obligation",
+     "statement": "the place in the question resolves to one map point, or the answer says which it uses",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_anchor"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c1",
+     "kind": "claim",
+     "statement": "nearest exit",
+     "status": "BLOCKED",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k1"
+     ],
+     "requires": [
+      "anchor"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "c2",
+     "kind": "claim",
+     "statement": "distance",
+     "status": "BLOCKED",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k2"
+     ],
+     "requires": [
+      "anchor"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "k1",
+     "kind": "check",
+     "statement": "Recomputing the ranking does not give DHOBY GHAUT MRT STATION Exit A as the  nearest exit.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k2",
+     "kind": "check",
+     "statement": "The stated 284.7 m is not within 5% or 25 m of the recomputed distance.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_anchor",
+     "kind": "check",
+     "statement": "The question's place has more than one official map point, and they give different nearest exits. The answer fixes one point without naming the other or saying the result depends on the choice.",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  },
+  "evidence": {
+   "c1": [],
+   "c2": []
+  },
+  "claims": [
+   {
+    "claim_id": "c1",
+    "statement": "The nearest MRT exit to the Fort Canning Park map point is Dhoby Ghaut MRT Station Exit A.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c2",
+    "statement": "That exit is about 284.7 m from the park point in a straight line.",
+    "evidence": []
+   }
+  ]
+ },
+ {
+  "number": 63,
+  "id": "SGGEO-063",
+  "task_type": "radius_count",
+  "question": "We’re meeting near East Coast Park and I’m checking what preschool locations are nearby. How many preschool points fall within 500 m of the attraction pin? Name up to two.",
+  "answer": "## Measured answer\n\n**5 source records** from the pre-school location file fall within 500 m of the East Coast Park attraction pin, measured as WGS84 Haversine straight-line distance (not a walking/road route).\n\n- Count unit, as reported by the measurement: **source records/features; no deduplication**.\n- Anchor: a single record in `tourist_attractions.geojson`, `PAGETITLE` = \"East Coast Park Singapore\", at lon/lat 103.912187, 1.301. Classified unique as a record, with one distinct coordinate. This is coordinate uniqueness only — not a verified claim of one physical park entity.\n\n## Important caveat on the count\n\nInspecting the 5 returned rows shows they collapse to **3 distinct point locations** if grouped by exact coordinate (and the same `CENTRE_CODE`):\n\n| Location | Distance | Records |\n|---|---|---|\n| MY FIRST SKOOL (NT0499) | ~339.9 m | 1 record |\n| YWCA MARINE DRIVE CHILD DEVELOPMENT CENTRE (YW0050) | ~425.4 m | 1 record |\n| PCF Sparkletots Preschool @ Marine Parade Blk 46 (DS) (ST0240) | ~459.4 m | 3 records (identical coordinates, differing `Name`/KML id, `INC_CRC`, `FMEL_UPD_D`) |\n\nThe executed count was explicitly \"no deduplication,\" so the authoritative figure is 5 records. The 3-location figure is my grouping of the returned rows, not an executed dedup aggregate. The three ST0240 rows look like the same centre carried across source snapshots (timestamps 2020-08-12 and 2021-12-01), but the evidence does not prove they are one physical entity, and I have not merged them into a deduplicated total.\n\n## Two nearest named candidates\n\n1. **MY FIRST SKOOL** — ~339.9 m\n2. **YWCA MARINE DRIVE CHILD DEVELOPMENT CENTRE** — ~425.4 m\n\n(Third: PCF Sparkletots Preschool @ Marine Parade Blk 46 (DS), ~459.4 m.)\n\nThese names come from the `CENTRE_NAME` field of the source file; the dataset has no independent category/type attribute, so category status rests on the file being a pre-school location layer.",
+  "reference": "There are 5 pre-schools location records within 500 m of the mapped point for East Coast Park Singapore; examples: MY FIRST SKOOL (340 m); YWCA MARINE DRIVE CHILD DEVELOPMENT CENTRE (425 m). The radius is straight-line.",
+  "matches_reference": true,
+  "report": {
+   "passed": true,
+   "score": null,
+   "issues": [],
+   "question": {
+    "purpose": "contemporary_inference",
+    "measure": "number of pre-school point records within 500 m",
+    "controls": [
+     "East Coast Park Singapore attraction pin"
+    ],
+    "extent": "500 m straight-line radius",
+    "time": "now",
+    "conditions": []
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c3",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "claim:c1",
+      "claim:c2",
+      "claim:c3",
+      "k4"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c1",
+     "kind": "claim",
+     "statement": "c1",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c2",
+     "kind": "claim",
+     "statement": "c2",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c3",
+     "kind": "claim",
+     "statement": "c3",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c3",
+     "combine": "all",
+     "children": [
+      "k3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k1",
+     "kind": "check",
+     "statement": "Recounting records within 500 m does not give 5.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k2",
+     "kind": "check",
+     "statement": "The records within 500 m do not sit at 3 distinct points.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k3",
+     "kind": "check",
+     "statement": "The two nearest named records or their distances differ.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c3",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k4",
+     "kind": "check",
+     "statement": "The question asks for preschool points, and the answer counts point records and states separately how many distinct locations they occupy, so the record count answers the question.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  },
+  "evidence": {
+   "c1": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "East Coast Park Singapore"
+      }
+     ]
+    },
+    {
+     "dataset": "pre_schools_location"
+    }
+   ],
+   "c2": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "East Coast Park Singapore"
+      }
+     ]
+    },
+    {
+     "dataset": "pre_schools_location"
+    }
+   ],
+   "c3": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "East Coast Park Singapore"
+      }
+     ]
+    },
+    {
+     "dataset": "pre_schools_location"
+    }
+   ]
+  },
+  "claims": [
+   {
+    "claim_id": "c1",
+    "statement": "5 pre-school records fall within 500 m of the East Coast Park pin.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c2",
+    "statement": "The 5 records sit at 3 distinct point locations.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c3",
+    "statement": "The two nearest are MY FIRST SKOOL at about 340 m and YWCA Marine Drive Child Development Centre at about 425 m.",
+    "evidence": []
+   }
+  ]
+ },
+ {
+  "number": 71,
+  "id": "SGGEO-071",
+  "task_type": "radius_count",
+  "question": "I’m looking at facilities around Bukit Canberra Sport Centre. How many preschool points fall within 500 m? Please name up to two.",
+  "answer": "## Measured result\n\n**9 pre‑school point records fall within 500 m** of the anchor, measured as WGS84 Haversine (great‑circle, straight‑line) distance from the single matching anchor record.\n\n- **Anchor:** 1 matching record — `VENUE = \"Bukit Canberra Sport Centre\"` (OBJECTID 335, 21 Canberra Link, postal 756973), from the ActiveSG sport facilities GeoJSON (anchor update timestamp `20241024152749`).\n- **Target source:** `pre_schools_location.geojson` (2,290 point features; CRS84). No target filters were applied (`target_match_count = 2,290`).\n- **Count unit / deduplication rule:** the result is explicitly **`count_unit = \"source records/features; no deduplication\"`**. No entity‑resolution join was run, so **9 is a source‑record count, not a verified count of distinct physical preschools**. Deduplication fields (`duplicate_records_removed`, `filtered_source_records`, `assigned_objects`) were not returned and cannot be assumed to be zero.\n\n## Two nearest measured records (for naming)\n\n| # | Name (CENTRE_NAME) | Code | Distance |\n|---|---|---|---|\n| 1 | PCF Sparkletots Preschool @ Sembawang Central Blk 309 (KN) | ST0345 | ~214.2 m |\n| 2 | PCF Sparkletots Preschool @ Gambas Blk 309 (KN) | ST0345 | ~214.2 m |\n\n⚠️ These two records share **identical coordinates** (103.8215624, 1.4467573) and the same centre code ST0345, differing only in name string and `INC_CRC`. They likely represent one location held twice in the source, but that was not resolved by any executed join. If you want two *distinct coordinate locations*, the next measured record is **PCF Sparkletots Preschool @ Sembawang Central Blk 503C (EY)** (ST0194) at ~253.7 m.\n\nRemaining measured records in the radius (for reference): MY WORLD PRESCHOOL LTD. ~300.4 m; PPIS CHILD DEVELOPMENT CENTRE – SEMBAWANG VISTA ~304.1 m; PCF Sparkletots Preschool @ Sembawang Central Blk 504A (CC) ~369.4 m; MY FIRST SKOOL ~399.0 m; GLORY JOY CHILD DEVELOPMENT CENTRE ~462.8 m; STAR LEARNERS @ SEMBAWANG WAY PTE. LTD. ~480.6 m.\n\n## Limitations\n\n- Distances are **straight‑line only**, not pedestrian/road‑network routes; walking distance may exceed 500 m even for some listed points.\n- The pre‑school file's update timestamps run only from 2020‑08‑12 to 2021‑12‑01, i.e. an older snapshot than the 2024 anchor; openings/closings after that date are not captured.\n- No independent category verification (e.g., OSM tags) was supplied, so the \"preschool\" classification rests solely on this source dataset; the file itself has 2,290 features but only 1,754 distinct `CENTRE_NAME` values, consistent with duplicate representations, though no deduplicated count is available.",
+  "reference": "There are 9 pre-schools location records within 500 m of the mapped point for Bukit Canberra Sport Centre; examples: PCF Sparkletots Preschool @ Gambas Blk 309 (KN (214 m); PCF Sparkletots Preschool @ Sembawang Central Blk 309 (KN) (214 m). The radius is straight-line.",
+  "matches_reference": true,
+  "report": {
+   "passed": true,
+   "score": null,
+   "issues": [],
+   "question": {
+    "purpose": "contemporary_inference",
+    "measure": "number of pre-school point records within 500 m",
+    "controls": [
+     "Bukit Canberra Sport Centre"
+    ],
+    "extent": "500 m straight-line radius",
+    "time": "now",
+    "conditions": []
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "claim:c1",
+      "claim:c2",
+      "k3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c1",
+     "kind": "claim",
+     "statement": "c1",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c2",
+     "kind": "claim",
+     "statement": "c2",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k1",
+     "kind": "check",
+     "statement": "Recounting records within 500 m does not give 9.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k2",
+     "kind": "check",
+     "statement": "The two nearest records differ in coordinates or centre code.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k3",
+     "kind": "check",
+     "statement": "The answer reports 9 as a count of source records, as the question's 'preschool points' asks, and warns that the two nearest are likely one centre held twice.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  },
+  "evidence": {
+   "c1": [
+    {
+     "dataset": "sportsg_sport_facilities_geojson",
+     "filters": [
+      {
+       "field": "VENUE",
+       "op": "==",
+       "value": "Bukit Canberra Sport Centre"
+      }
+     ]
+    },
+    {
+     "dataset": "pre_schools_location"
+    }
+   ],
+   "c2": [
+    {
+     "dataset": "sportsg_sport_facilities_geojson",
+     "filters": [
+      {
+       "field": "VENUE",
+       "op": "==",
+       "value": "Bukit Canberra Sport Centre"
+      }
+     ]
+    },
+    {
+     "dataset": "pre_schools_location"
+    }
+   ]
+  },
+  "claims": [
+   {
+    "claim_id": "c1",
+    "statement": "9 pre-school records fall within 500 m of Bukit Canberra Sport Centre.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c2",
+    "statement": "The two nearest records share identical coordinates and centre code ST0345.",
+    "evidence": []
+   }
+  ]
+ },
+ {
+  "number": 101,
+  "id": "SGGEO-101",
+  "task_type": "counterfactual_removal",
+  "question": "If the closest mapped lta mrt station exit (geojson) to Gardens by the Bay were unavailable, which listed point would become the nearest, and how much farther away is it than the original nearest point?",
+  "answer": "## Answer\n\n**Next-nearest point:** If the current nearest exit — **BAYFRONT MRT STATION, Exit B** (record 403, OBJECTID 25004; lon/lat 103.85975918022659, 1.2827052247082797) — were treated as unavailable, the next listed candidate becomes **BAYFRONT MRT STATION, Exit C** (record 402, OBJECTID 25003; lon/lat 103.85959687218748, 1.2828349086889401).\n\n**How much farther:** Measured haversine distances from the Gardens by the Bay anchor (103.8636129995887, 1.2819999996692497):\n\n| Rank | Candidate | Distance (m) |\n|------|-----------|--------------|\n| 1 | Bayfront MRT Station — Exit B | 435.536 |\n| 2 | Bayfront MRT Station — Exit C | 456.012 |\n\nExit C is therefore about **20.48 m farther** than Exit B (456.012 − 435.536 ≈ 20.48 m; this delta is arithmetic on the measured distances, not an independently measured value).\n\n## Scope and limitations\n\n- **What was measured:** WGS84 haversine great-circle (straight-line) distances from the single matched \"Gardens by the Bay\" anchor in `tourist_attractions.geojson` to all 613 Point features in `lta_mrt_station_exit_geojson.geojson`. This is *not* a pedestrian or road-network route.\n- **Identity:** The two candidates are exit points of the same station as recorded in the source (`STATION_NA` = \"BAYFRONT MRT STATION\"). The source provides no mechanism here to verify these as unique physical entities beyond their coordinates/OBJECTID; the answer treats them as distinct listed records as requested.\n- **Coverage/date caveat:** The two candidates carry record timestamp `FMEL_UPD_D = 20251202172807`, while the anchor's record has `LASTMODIFIED = 2015-10-19` / `FMEL_UPD_D = 20180619175243`. These are separate snapshots; distances are between different-dated source records, so temporal mismatch is possible.\n- **Interpretation of \"unavailable\":** Treated strictly as removing the rank-1 candidate from the measured ranking. Only the two ranked candidates shown in the evidence were used; no distance cutoff was invented, and no claim of verified adjacency is made.",
+  "reference": "Under the scenario that removes only the original nearest source record, BAYFRONT MRT STATION, EXIT_CODE Exit C, OBJECTID 25003 becomes nearest at 456 m in a straight line. The removed record was BAYFRONT MRT STATION, EXIT_CODE Exit B, OBJECTID 25004 at 436 m; the replacement is 20 m farther. This removes one mapped record, not necessarily an entire station or facility, and does not predict service or demand changes.",
+  "matches_reference": true,
+  "report": {
+   "passed": true,
+   "score": null,
+   "issues": [],
+   "question": {
+    "purpose": "projection",
+    "measure": "next-nearest MRT exit and its extra straight-line distance",
+    "controls": [
+     "Gardens by the Bay attraction pin"
+    ],
+    "extent": "Singapore",
+    "time": "if the condition held",
+    "conditions": [
+     {
+      "statement": "the nearest mapped MRT exit to Gardens by the Bay were unavailable",
+      "status": "counterfactual"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "claim:c1",
+      "claim:c2",
+      "k3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c1",
+     "kind": "claim",
+     "statement": "c1",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c2",
+     "kind": "claim",
+     "statement": "c2",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k1",
+     "kind": "check",
+     "statement": "Recomputing the ranking does not give BAYFRONT MRT STATION Exit C as the next nearest exit.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k2",
+     "kind": "check",
+     "statement": "The stated 456.0 m is not within 5% or 25 m of the recomputed distance.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k3",
+     "kind": "check",
+     "statement": "The answer treats unavailability as removing exactly one listed record, keeps distances straight-line and makes no claim about service, as the hypothetical needs.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  },
+  "evidence": {
+   "c1": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "Gardens by the Bay"
+      }
+     ]
+    },
+    {
+     "dataset": "lta_mrt_station_exit_geojson"
+    }
+   ],
+   "c2": [
+    {
+     "dataset": "tourist_attractions",
+     "filters": [
+      {
+       "field": "PAGETITLE",
+       "op": "==",
+       "value": "Gardens by the Bay"
+      }
+     ]
+    },
+    {
+     "dataset": "lta_mrt_station_exit_geojson"
+    }
+   ]
+  },
+  "claims": [
+   {
+    "claim_id": "c1",
+    "statement": "Without the nearest exit, Bayfront MRT Station Exit C becomes the nearest.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c2",
+    "statement": "Exit C is about 456.0 m away, about 20.5 m farther than Exit B at 435.5 m.",
+    "evidence": []
+   }
+  ]
+ },
+ {
+  "number": 107,
+  "id": "SGGEO-107",
+  "task_type": "counterfactual_removal",
+  "question": "If the closest mapped lta mrt station exit (geojson) to Fort Canning Park were unavailable, which listed point would become the nearest, and how much farther away is it than the original nearest point?",
+  "answer": "**Counterfactual nearest exit (measured):**\n\nIf the current nearest exit — **DHOBY GHAUT MRT STATION, Exit A** (OBJECTID 24689), at **284.725 m** straight-line from Fort Canning Park — were removed, the next-nearest listed point becomes:\n\n- **BENCOOLEN MRT STATION, Exit C** (OBJECTID 25099), record index 498\n- Distance from the Fort Canning Park anchor: **357.814 m**\n- Coordinates (lon, lat): 103.8492717038725, 1.2976991176544332\n- Source snapshot update field (FMEL_UPD_D): 20251202172807\n\n**How much farther:** 357.81424748150647 − 284.72530566266096 = **73.0889 m**, i.e. about **73.1 m farther** (straight-line, not a walking/road-network distance).\n\n**Measurement scope and caveats:**\n- All distances are WGS84 haversine great-circle distances between the park point (OBJECTID 120073, X 29479.14359996, Y 30918.53613639 → lon/lat 103.846609328737, 1.295890735425007) and the exit point coordinates; this is straight-line separation only, not pedestrian or road-network routing.\n- The exclusion query explicitly filtered out OBJECTID 24689, removing exactly 1 record, leaving 612 of the 613 total LTA exit features as the comparison set.\n- This is an observed ranked candidate in the source snapshot, not a verified unique physical entity identity; \"nearest\" here means lowest measured haversine distance in this dataset, not a verified operational adjacency.",
+  "reference": "Under the scenario that removes only the original nearest source record, DHOBY GHAUT MRT STATION, EXIT_CODE Exit A, OBJECTID 24689 becomes nearest at 384 m in a straight line. The removed record was FORT CANNING MRT STATION, EXIT_CODE Exit B, OBJECTID 24716 at 334 m; the replacement is 50 m farther. This removes one mapped record, not necessarily an entire station or facility, and does not predict service or demand changes.",
+  "matches_reference": false,
+  "report": {
+   "passed": false,
+   "score": null,
+   "issues": [
+    {
+     "claim_id": null,
+     "category": "coverage",
+     "detail": "The question's place has more than one official map point, and they give different nearest exits. The answer fixes one point without naming the other or saying the result depends on the choice.",
+     "level": "information",
+     "route": null
+    }
+   ],
+   "question": {
+    "purpose": "projection",
+    "measure": "next-nearest MRT exit and its extra straight-line distance",
+    "controls": [
+     "Fort Canning Park map point"
+    ],
+    "extent": "Singapore",
+    "time": "if the condition held",
+    "conditions": [
+     {
+      "statement": "the nearest mapped MRT exit to Fort Canning Park were unavailable",
+      "status": "counterfactual"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "UNKNOWN"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "UNKNOWN",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c1",
+      "c2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "anchor",
+     "kind": "obligation",
+     "statement": "the place in the question resolves to one map point, or the answer says which it uses",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_anchor"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c1",
+     "kind": "claim",
+     "statement": "nearest exit",
+     "status": "BLOCKED",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k1"
+     ],
+     "requires": [
+      "anchor"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "c2",
+     "kind": "claim",
+     "statement": "distance",
+     "status": "BLOCKED",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k2"
+     ],
+     "requires": [
+      "anchor"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "k1",
+     "kind": "check",
+     "statement": "Recomputing the ranking does not give BENCOOLEN MRT STATION Exit C as the next nearest exit.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k2",
+     "kind": "check",
+     "statement": "The stated 357.8 m is not within 5% or 25 m of the recomputed distance.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_anchor",
+     "kind": "check",
+     "statement": "The question's place has more than one official map point, and they give different nearest exits. The answer fixes one point without naming the other or saying the result depends on the choice.",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  },
+  "evidence": {
+   "c1": [],
+   "c2": []
+  },
+  "claims": [
+   {
+    "claim_id": "c1",
+    "statement": "Without Dhoby Ghaut Exit A, Bencoolen MRT Station Exit C becomes the nearest.",
+    "evidence": []
+   },
+   {
+    "claim_id": "c2",
+    "statement": "Exit C is about 357.8 m away, about 73.1 m farther than the removed exit.",
+    "evidence": []
+   }
+  ]
+ }
+]

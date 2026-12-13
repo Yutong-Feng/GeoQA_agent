@@ -1,6 +1,6 @@
 # GeoQA Agent
 
-A multi-agent system that answers urban policy questions from a data lake. An Answering Agent drafts answers backed by data queries and statistical experiments, a Validate Agent reviews them, and only answers that pass review reach the user. This repository holds the contracts shared by all agents, the online quality gate, the Answering and Experiment Agents and the test stand-ins. See [docs/architecture.md](docs/architecture.md) for the agent roles and call relations, [docs/framework.md](docs/framework.md) for the framework design, [docs/answering.md](docs/answering.md) and [docs/experiment.md](docs/experiment.md) for the two agents, and [docs/llm.md](docs/llm.md) for model access and LLM profiles.
+A multi-agent system that answers urban policy questions from a data lake. An Answering Agent drafts answers backed by data queries and statistical experiments, a Validate Agent reviews them, and only answers that pass review reach the user. This repository holds the contracts shared by all agents, the online quality gate, the Answering, Experiment and Validate Agents and the test stand-ins. See [docs/architecture.md](docs/architecture.md) for the agent roles and call relations, [docs/framework.md](docs/framework.md) for the framework design, [docs/answering.md](docs/answering.md), [docs/experiment.md](docs/experiment.md) and [docs/validation.md](docs/validation.md) for the three agents in this repository, [docs/llm.md](docs/llm.md) for model access and LLM profiles, and [docs/experiments.md](docs/experiments.md) for the validator experiments.
 
 ## Install
 
@@ -30,7 +30,10 @@ geoqa/
   config.py         settings loader
   answering/        Answering Agent, result previews and versioned prompts
   experiment/       Experiment Agent and its registry of statistical methods
+  validation/       Validate Agent, which checks claims on evidence it replays
   llm/              chat sessions on Claude, OpenAI and OpenAI-compatible vendors
+  data_agent/       Singapore Data Agent over local files, with an HTTP adapter
+experiments/        validator experiments on the geoanswer benchmark, see docs/experiments.md
 configs/            settings, LLM profiles and the API key template
 docs/               architecture, framework, agent and LLM layer design
 tests/
@@ -40,7 +43,9 @@ tests/
   contract/         Data Agent conformance suite
   answering/        Answering Agent tests with a scripted model session
   experiment/       method and runner tests on synthetic panels
+  validation/       Validate Agent tests with a scripted interpreter
   llm/              adapter tests, and live vendor tests deselected by default
+data/               benchmark downloads from experiments/get_data.py, gitignored
 secrets/            API keys, gitignored
 runs/               saved task contexts, gitignored
 ```

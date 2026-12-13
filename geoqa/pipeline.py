@@ -1,6 +1,6 @@
-"""Online quality gate: draft, review and persist each round, stopping on a pass, a failed draft or the round limit.
+"""Online quality gate: draft, review and persist each round, stopping on a pass, a failed draft, a stalled revision or the round limit.
 
-The round limit lives here in plain code rather than in any agent, so no model output
+The stopping rules live here in plain code rather than in any agent, so no model output
 can extend the loop.
 """
 
@@ -36,7 +36,11 @@ def answer_question(
     max_rounds: int,
     runs_dir: Path,
 ) -> Delivered | Escalated:
-    """Runs draft and review rounds until a draft passes, a draft fails, or `max_rounds` drafts have failed review.
+    """Runs draft and review rounds until a draft passes, a draft fails, a revision stalls, or `max_rounds` drafts have failed review.
+
+    A revision stalls when its round records no new step and its review raises the same
+    issues as the round before. Another round would see the same evidence and the same
+    feedback, so the task goes to human review instead of spending the remaining rounds.
 
     The context is saved after every review and on escalation, so a crash loses at most
     the round in progress.
@@ -49,8 +53,8 @@ def answer_question(
         runs_dir: Directory for the saved context.
 
     Returns:
-        `Delivered` holding the passing draft, or `Escalated` after a `DraftFailed` or
-        `max_rounds` failed reviews, with the reason in its context.
+        `Delivered` holding the passing draft, or `Escalated` after a `DraftFailed`, a
+        stalled revision or `max_rounds` failed reviews, with the reason in its context.
 
     Raises:
         ValueError: `max_rounds` is below 1.
@@ -68,12 +72,22 @@ def answer_question(
         added = len(ctx.drafts) - drafts_before
         if added != 1:
             raise RuntimeError(f"round {ctx.round} must add exactly one draft, added {added}")
+        round_ = ctx.round
         report = validator.review(ctx.review_request())
         ctx.add_review(report)
         save_context(ctx, runs_dir)
         if report.passed:
             return Delivered(context=ctx)
+        if _stalled(ctx, round_):
+            return _escalate(ctx, f"round {round_} added no evidence and left the issues of round {round_ - 1}", runs_dir)
     return _escalate(ctx, f"no draft passed review in {max_rounds} rounds", runs_dir)
+
+
+def _stalled(ctx: TaskContext, round_: int) -> bool:
+    if round_ < 2:
+        return False
+    new_steps = any(s.round == round_ for s in ctx.steps)
+    return not new_steps and set(ctx.reviews[-1].issues) == set(ctx.reviews[-2].issues)
 
 
 def _escalate(ctx: TaskContext, reason: str, runs_dir: Path) -> Escalated:

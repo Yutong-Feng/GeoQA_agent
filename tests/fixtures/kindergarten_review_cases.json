@@ -1,0 +1,47 @@
+{
+  "source": "https://huggingface.co/datasets/Windmi1l/geoanswer/blob/40259545b84d3bf362db30e6d43b59ee2d65e4f8/kindergarten_jurong_vs_tampines.json",
+  "question": "Run: SELECT planning_area, COUNT(*) FROM urban_chunks WHERE text_linearized LIKE '%[Kindergartens]%' AND planning_area IN ('Jurong West','Jurong East','Tampines') GROUP BY planning_area",
+  "query_result": {
+    "columns": ["planning_area", "count"],
+    "rows": [["Jurong West", 15], ["Jurong East", 12], ["Tampines", 29]]
+  },
+  "cases": [
+    {
+      "id": "reports_record_counts",
+      "answer": {
+        "text": "The query found 15 records in Jurong West, 12 in Jurong East, and 29 in Tampines containing the [Kindergartens] label.",
+        "claims": [
+          {
+            "claim_id": "c1",
+            "statement": "The counts of records containing the [Kindergartens] label are 15 in Jurong West, 12 in Jurong East, and 29 in Tampines.",
+            "evidence": ["s1"]
+          }
+        ]
+      },
+      "expected_report": {"passed": true, "issues": []}
+    },
+    {
+      "id": "confuses_records_with_kindergartens",
+      "answer": {
+        "text": "There are 15 kindergartens in Jurong West, 12 in Jurong East, and 29 in Tampines.",
+        "claims": [
+          {
+            "claim_id": "c1",
+            "statement": "Jurong West has 15 kindergartens, Jurong East has 12, and Tampines has 29.",
+            "evidence": ["s1"]
+          }
+        ]
+      },
+      "expected_report": {
+        "passed": false,
+        "issues": [
+          {
+            "claim_id": "c1",
+            "category": "reasoning",
+            "detail": "The query counts matching records. Describe the figures as counts of records containing the [Kindergartens] label."
+          }
+        ]
+      }
+    }
+  ]
+}

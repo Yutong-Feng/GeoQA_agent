@@ -77,7 +77,7 @@ The Answering Agent holds this context explicitly and passes what each call need
 
 **Revision loop.** When the Validate Agent judges a draft inadequate, it returns its review together with the question. The Answering Agent adjusts the workflow to the review, for example by adding queries, rerunning experiments or changing how the answer argues, and submits the new draft for review. This can take several rounds.
 
-**Round limit and human escalation.** The Answering and Validate Agents must not play against each other indefinitely until some draft happens to pass. When the number of revision rounds reaches the limit without a pass, the question goes to human review with the full record of attempts, and no further automatic retry happens. For a system whose answers must be explainable, an answer that passes review but is wrong costs far more than an honest request for human help. The limit is `max_rounds` in `configs/settings.toml`.
+**Round limit and human escalation.** The Answering and Validate Agents must not play against each other indefinitely until some draft happens to pass. When the number of revision rounds reaches the limit without a pass, the question goes to human review with the full record of attempts, and no further automatic retry happens. A revision that records no new evidence and draws the same issues as the round before also goes to human review at once, since another round would see the same evidence and feedback. For a system whose answers must be explainable, an answer that passes review but is wrong costs far more than an honest request for human help. The limit is `max_rounds` in `configs/settings.toml`.
 
 ## Validate Agent
 
