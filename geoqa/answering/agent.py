@@ -30,7 +30,8 @@ class Prompt:
         version: File stem and the first 8 hex digits of the SHA-256 of its bytes.
         system: System prompt.
         round: Template that opens every round, with `$question` and `$steps`.
-        revision: Template appended on revision rounds, with `$draft` and `$issues`.
+        revision: Template appended on revision rounds, with `$draft`, `$issues`, `$reading`
+            and `$requests`.
         nudge: Sent when the model ends a turn without calling a tool.
         tools: Tool name -> description.
     """
@@ -92,7 +93,7 @@ class AnsweringAgent:
         *,
         max_turns: int,
         preview_rows: int,
-        prompt: str = "v1",
+        prompt: str = "v2",
     ):
         """Args:
             data: Serves the catalog, schemas and queries.
@@ -158,12 +159,23 @@ class AnsweringAgent:
         text = Template(self._prompt.round).substitute(question=ctx.question, steps=steps or "none")
         if not ctx.reviews:
             return text
+        review = ctx.reviews[-1]
         issues = "\n".join(
-            f"- [{i.category}] {f'claim {i.claim_id}' if i.claim_id else 'the answer as a whole'}: {i.detail}"
-            for i in ctx.reviews[-1].issues
+            f"- [{'/'.join(t for t in (i.level, i.route, i.category) if t)}] "
+            f"{f'claim {i.claim_id}' if i.claim_id else 'the answer as a whole'}: {i.detail}"
+            for i in review.issues
         )
+        reply = {"unavailable": " (the reviewer asked the Data Agent, which has none of it)",
+                 "partial": " (the reviewer asked the Data Agent, which has only part of it)"}
+        requests = "\n".join(
+            f"- {f'claim {r.claim_id}' if r.claim_id else 'the answer as a whole'}: {r.gap}{reply.get(r.status, '')}"
+            for r in review.requests
+        )
+        reading = review.question.model_dump_json(exclude_defaults=True) if review.question else "not given"
+        # Templates that lack $reading or $requests ignore them.
         return text + Template(self._prompt.revision).substitute(
-            draft=ctx.drafts[-1].model_dump_json(indent=2), issues=issues
+            draft=ctx.drafts[-1].model_dump_json(indent=2), issues=issues, reading=reading,
+            requests=requests or "none",
         )
 
     def _call(self, ctx: TaskContext, call: ToolCall) -> ToolResult:

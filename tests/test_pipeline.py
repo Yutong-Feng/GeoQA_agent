@@ -106,3 +106,20 @@ def test_round_without_draft_raises(tmp_path):
 def test_max_rounds_below_one_rejected(tmp_path):
     with pytest.raises(ValueError, match="max_rounds"):
         _run(ScriptedValidator([True]), tmp_path, max_rounds=0)
+
+
+class _ResubmitsWithoutEvidence(ScriptedAnswering):
+    """Records a step in round 1 only, then resubmits the same draft."""
+
+    def draft(self, ctx: TaskContext) -> None:
+        if ctx.round == 1:
+            return super().draft(ctx)
+        ctx.add_draft(ctx.drafts[-1])
+
+
+def test_a_revision_without_new_evidence_and_same_issues_escalates_early(tmp_path):
+    validator = ScriptedValidator([False] * MAX_ROUNDS)
+    outcome = _run(validator, tmp_path, answering=_ResubmitsWithoutEvidence())
+    assert isinstance(outcome, Escalated)
+    assert outcome.reason == "round 2 added no evidence and left the issues of round 1"
+    assert validator.calls == 2

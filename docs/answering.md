@@ -6,7 +6,7 @@
 
 `draft(ctx)` → open a session for role `answering` → opening message → [model turn → tool calls → results] × ≤ `max_turns_per_round` → `submit_answer` adds the draft
 
-Every round opens a fresh session. The opening message holds the question and one line per step of earlier rounds, from `geoqa/answering/preview.py:summarize`. On a revision round it also holds the previous draft and the issues of the latest review, and new claims may cite the earlier steps. `TaskContext` is the record of the task, so the opening rebuilds what a round needs from it, and no transcript grows across rounds.
+Every round opens a fresh session. The opening message holds the question and one line per step of earlier rounds, from `geoqa/answering/preview.py:summarize`. On a revision round it also holds the previous draft, the latest review's reading of the question, its issues with their validity level and route, and its open evidence requests with the Data Agent's reply where the reviewer asked it, and new claims may cite the earlier steps. `TaskContext` is the record of the task, so the opening rebuilds what a round needs from it, and no transcript grows across rounds.
 
 ## Tools
 
@@ -52,13 +52,13 @@ Each round appends a `ModelRun` to `TaskContext.model_runs`, also when the round
 
 ## Prompts
 
-`geoqa/answering/prompts/<name>.toml` holds every instruction the model reads, and `AnsweringAgent(prompt=<name>)` selects one file, `v1` by default.
+`geoqa/answering/prompts/<name>.toml` holds every instruction the model reads, and `AnsweringAgent(prompt=<name>)` selects one file, `v2` by default. `v2` adds the reviewer's reading, its evidence requests and how to revise for each validity level to `v1`.
 
 | Key | Content |
 |---|---|
 | `system` | system prompt |
 | `round` | template that opens every round, with `$question` and `$steps` |
-| `revision` | template appended on revision rounds, with `$draft` and `$issues` |
+| `revision` | template appended on revision rounds, with `$draft`, `$issues`, `$reading` and `$requests` |
 | `nudge` | message sent after a text-only turn |
 | `tools` | one description per tool |
 

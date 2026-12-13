@@ -1,0 +1,3733 @@
+{
+ "split": "dev",
+ "rows": [
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.004909090909090966,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.004909090909090966,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009999999999999948,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.009999999999999948,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.020000000000000025,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.020000000000000025,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "abstain"
+  },
+  {
+   "qid": "066_meeting_at_a_taxi_point_near_marine_parade_mrt",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "abstain"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.07692307692307693,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.23076923076923078,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.23076923076923078,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.38461538461538464,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.38461538461538464,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2222222222222222,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2222222222222222,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4444444444444444,
+   "decision": "refute"
+  },
+  {
+   "qid": "182_m066_wi_fi_hotspots_near_libraries",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4444444444444444,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.013888888888888888,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.013888888888888888,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.013888888888888888,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.013888888888888888,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.013888888888888888,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.013888888888888888,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05555555555555555,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05555555555555555,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.09722222222222222,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.09722222222222222,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.19444444444444445,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.19444444444444445,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4027777777777778,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4027777777777778,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.004999945529615617,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.004999945529615617,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009999999999999924,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.009999999999999924,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.020000000000000007,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.020000000000000007,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.04999999999999993,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.04999999999999993,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.10000000000000003,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.10000000000000003,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.20000000000000007,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.20000000000000007,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.39999999999999997,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c3",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.39999999999999997,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.005000000000000067,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.005000000000000067,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009999999999999924,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.009999999999999924,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02000000000000006,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02000000000000006,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.050000000000000044,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.050000000000000044,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.09999999999999998,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.10000000000000009,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.19999999999999996,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.19999999999999996,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "220_question_comparing_park_connector_loop_lengths",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.3999999999999999,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.005000000000000031,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.005000000000000031,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.010000000000000063,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.010000000000000063,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.01999999999999997,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.01999999999999997,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.005000000000000067,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.005000000000000067,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009999999999999924,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.009999999999999924,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02000000000000006,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02000000000000006,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.050000000000000044,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.050000000000000044,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.09999999999999998,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.10000000000000009,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.19999999999999996,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.19999999999999996,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.3999999999999999,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.00499999999999998,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.00499999999999998,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.00999999999999996,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.00999999999999996,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.020000000000000046,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.020000000000000046,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05000000000000005,
+   "decision": "pass"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05000000000000005,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.09999999999999998,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.09999999999999998,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.19999999999999996,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.19999999999999996,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "224_childcare_and_kindergarten_options_near_central_public_library",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.3999999999999999,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.02857142857142857,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.02857142857142857,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.02857142857142857,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.02857142857142857,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02857142857142857,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02857142857142857,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05714285714285714,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05714285714285714,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.11428571428571428,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.11428571428571428,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c1",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.011235955056179775,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.011235955056179775,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.011235955056179775,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.011235955056179775,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02247191011235955,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02247191011235955,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.0449438202247191,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.0449438202247191,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.10112359550561797,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.10112359550561797,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.20224719101123595,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.20224719101123595,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4044943820224719,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4044943820224719,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.02564102564102564,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.02564102564102564,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.02564102564102564,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.02564102564102564,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02564102564102564,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02564102564102564,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05128205128205128,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05128205128205128,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.10256410256410256,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.10256410256410256,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.20512820512820512,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.20512820512820512,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.41025641025641024,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.41025641025641024,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.03125,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.03125,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.03125,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.03125,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.03125,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.03125,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.0625,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.0625,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.09375,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.09375,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.1875,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.1875,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.40625,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.40625,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.037037037037037035,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.18518518518518517,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.18518518518518517,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4074074074074074,
+   "decision": "refute"
+  },
+  {
+   "qid": "231_m164_healthier_dining_listings_around_orchard_station",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4074074074074074,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.16666666666666666,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.5,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.5,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.009900990099009901,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.009900990099009901,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009900990099009901,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.009900990099009901,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.019801980198019802,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.019801980198019802,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.04950495049504951,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.04950495049504951,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.09900990099009901,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.09900990099009901,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.19801980198019803,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.19801980198019803,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.39603960396039606,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.39603960396039606,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1111111111111111,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2222222222222222,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2222222222222222,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4444444444444444,
+   "decision": "refute"
+  },
+  {
+   "qid": "251_early_childhood_facilities_inside_dengue_clusters",
+   "claim": "c6",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4444444444444444,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.004999999999999931,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.004999999999999931,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.010000000000000035,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.010000000000000035,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02000000000000007,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02000000000000007,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c3",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.004999999999999973,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.004999999999999973,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009999999999999946,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.009999999999999946,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.020000000000000028,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.020000000000000028,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c4",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.0049315068493150606,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.0049315068493150606,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.010000000000000054,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.010000000000000054,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.019999999999999914,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.019999999999999914,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05000000000000008,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05000000000000008,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.09999999999999996,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.09999999999999996,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.19999999999999993,
+   "decision": "pass"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "283_q021_health_outreach_if_bishan_public_library_is_unavailable",
+   "claim": "c5",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c2",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c3",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.3333333333333333,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.5,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c4",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.5,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.25,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.5,
+   "decision": "refute"
+  },
+  {
+   "qid": "279_punggol_siblings",
+   "claim": "c5",
+   "kind": "count",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.5,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.0049960967993755295,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.0049960967993755295,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009992193598751059,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.00999219359875091,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02001040853499869,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02001040853499869,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05001301066874844,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.050013010668748296,
+   "decision": "pass"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.10000000000000002,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.10000000000000002,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.20000000000000004,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.20000000000000004,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.39999999999999997,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c2",
+   "kind": "m",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.3999999999999999,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.005,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.005,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.01,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.01,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.02,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.02,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.05,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.05,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.1,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.2,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c4",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.4,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": -1,
+   "realised": 0.004999999999999967,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.005,
+   "sign": 1,
+   "realised": 0.004999999999999967,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": -1,
+   "realised": 0.009999999999999934,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.01,
+   "sign": 1,
+   "realised": 0.009999999999999934,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": -1,
+   "realised": 0.020000000000000004,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.02,
+   "sign": 1,
+   "realised": 0.020000000000000004,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": -1,
+   "realised": 0.04999999999999995,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.05,
+   "sign": 1,
+   "realised": 0.04999999999999995,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": -1,
+   "realised": 0.10000000000000003,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.1,
+   "sign": 1,
+   "realised": 0.10000000000000003,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": -1,
+   "realised": 0.20000000000000007,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.2,
+   "sign": 1,
+   "realised": 0.20000000000000007,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": -1,
+   "realised": 0.39999999999999997,
+   "decision": "refute"
+  },
+  {
+   "qid": "281_resale_supermarket",
+   "claim": "c5",
+   "kind": "stated",
+   "error": 0.4,
+   "sign": 1,
+   "realised": 0.40000000000000013,
+   "decision": "refute"
+  }
+ ],
+ "catch": {
+  "0.005": {
+   "count": 1.0,
+   "m": 0.125,
+   "stated": 1.0
+  },
+  "0.01": {
+   "count": 1.0,
+   "m": 0.125,
+   "stated": 1.0
+  },
+  "0.02": {
+   "count": 1.0,
+   "m": 0.125,
+   "stated": 1.0
+  },
+  "0.05": {
+   "count": 1.0,
+   "m": 0.375,
+   "stated": 1.0
+  },
+  "0.1": {
+   "count": 1.0,
+   "m": 0.75,
+   "stated": 1.0
+  },
+  "0.2": {
+   "count": 1.0,
+   "m": 0.875,
+   "stated": 1.0
+  },
+  "0.4": {
+   "count": 1.0,
+   "m": 1.0,
+   "stated": 1.0
+  }
+ },
+ "n": {
+  "0.005": {
+   "count": 34,
+   "m": 16,
+   "stated": 8
+  },
+  "0.01": {
+   "count": 34,
+   "m": 16,
+   "stated": 8
+  },
+  "0.02": {
+   "count": 34,
+   "m": 16,
+   "stated": 8
+  },
+  "0.05": {
+   "count": 34,
+   "m": 16,
+   "stated": 8
+  },
+  "0.1": {
+   "count": 34,
+   "m": 16,
+   "stated": 8
+  },
+  "0.2": {
+   "count": 34,
+   "m": 16,
+   "stated": 8
+  },
+  "0.4": {
+   "count": 34,
+   "m": 16,
+   "stated": 8
+  }
+ }
+}

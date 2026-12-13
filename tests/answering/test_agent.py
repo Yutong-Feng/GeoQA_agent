@@ -8,6 +8,7 @@ import pytest
 from geoqa.answering.agent import PROMPTS, AnsweringAgent, experiment_parameters, load_prompt
 from geoqa.contracts.data import DataRef, TimeWindow
 from geoqa.contracts.experiment import ExperimentResult, SpecBase, spec_adapter
+from geoqa.contracts.review import EvidenceRequest, Issue, QuestionRecord, ValidationReport
 from geoqa.contracts.task import Delivered, Escalated, ModelRun, TaskContext
 from geoqa.pipeline import answer_question
 from geoqa.store import load_context
@@ -93,7 +94,7 @@ def test_rejected_call_returns_error_and_records_nothing(bad, error, tmp_path):
 def test_text_only_turn_is_nudged_to_submit(tmp_path):
     outcome, sessions = _run([turn(text="Traffic rose."), turn(submit())], tmp_path=tmp_path)
     assert isinstance(outcome, Delivered)
-    assert sessions.opened[0].received[1] == (load_prompt("v1").nudge, [])
+    assert sessions.opened[0].received[1] == (load_prompt("v2").nudge, [])
 
 
 @pytest.mark.parametrize("script, reason", [
@@ -135,12 +136,44 @@ def test_revision_round_sees_issues_and_cites_earlier_steps(tmp_path):
     assert "- [data] claim c1: value does not match the source" in second
 
 
+class _LevelledValidator:
+    """Fails round 1 with a knowledge-level issue, a question reading and an evidence request, then passes."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def review(self, request):
+        self.calls += 1
+        if self.calls > 1:
+            return ValidationReport(passed=True)
+        return ValidationReport(
+            passed=False,
+            issues=[Issue(claim_id="c1", category="reasoning", level="knowledge", route="inference",
+                          detail="the mean is not a total")],
+            question=QuestionRecord(purpose="contemporary_inference", measure="total traffic volume"),
+            requests=[EvidenceRequest(claim_id="c1", gap="no total per district"),
+                      EvidenceRequest(claim_id=None, gap="no 2019 base year", status="unavailable")],
+        )
+
+
+def test_revision_round_sees_levels_reading_and_requests(tmp_path):
+    sessions = ScriptedSessions([[turn(call("query_data", **BY_DISTRICT)), turn(submit(("D03 leads.", ["s1"])))],
+                                 [turn(submit(("D03 leads.", ["s1"])))]])
+    outcome = answer_question(QUESTION, _agent(sessions), _LevelledValidator(), max_rounds=3, runs_dir=tmp_path)
+    assert isinstance(outcome, Delivered)
+    second = sessions.opened[1].received[0][0]
+    assert "- [knowledge/inference/reasoning] claim c1: the mean is not a total" in second
+    assert '"measure":"total traffic volume"' in second
+    assert "- claim c1: no total per district\n" in second
+    assert "- the answer as a whole: no 2019 base year (the reviewer asked the Data Agent, which has none of it)" in second
+
+
 def test_model_runs_record_profile_model_prompt_and_usage(tmp_path):
     outcome, _ = _run(
         [turn(call("list_datasets")), turn(submit())], [turn(submit())],
         verdicts=(False, True), tmp_path=tmp_path,
     )
-    version = load_prompt("v1").version
+    version = load_prompt("v2").version
     assert outcome.context.model_runs == [
         ModelRun(round=1, profile="claude-flagship", model="claude-opus-5-5", prompt_version=version,
                  turns=2, input_tokens=2 * TOKENS[0], output_tokens=2 * TOKENS[1]),
@@ -161,7 +194,7 @@ def test_tool_schemas_have_object_roots():
     sessions = ScriptedSessions([[turn(submit())]])
     _agent(sessions).draft(TaskContext(question=QUESTION))
     tools = {t.name: t for t in sessions.opened[0].tools}
-    assert set(tools) == set(load_prompt("v1").tools)
+    assert set(tools) == set(load_prompt("v2").tools)
     assert all(t.parameters["type"] == "object" for t in tools.values())
 
 

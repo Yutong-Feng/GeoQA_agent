@@ -1,0 +1,4 @@
+﻿api_claims.py rules frozen 2026-12-09T10:55:49.1240793+08:00 sha256 b4988358226a (before any answer but QTroute 066 was read)
+api_claims.py claims frozen 2026-12-09T12:15:52.2707022+08:00 sha256 aecb86bd888d (14 QTroute answers, before data/api/gold.jsonl was fetched)
+old_claims.py rules frozen 2026-12-09T15:53:07.7193604+08:00 sha256 5349dacb6cb9 (only answer 1 read, to learn the trace format; reference results of SGGEO-001, 002, 041, 042, 056, 057, 081, 082, 101, 102 were seen while building the interpreters)
+old_claims.py rules docstring sha256 c029c51cfee8 (the text frozen above); claims frozen 2026-12-09T15:55:41.2875961+08:00 sha256 11c7fb084801 over repr(sorted(CLAIMS.items())) (85 answers, before any label was computed)

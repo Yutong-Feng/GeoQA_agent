@@ -1,6 +1,6 @@
 # Framework
 
-The framework layer defines how the four agents talk to each other and runs the online quality gate between drafting and delivery. The agents are owned by different teams, and their roles are described in [architecture.md](architecture.md). Agents that use a language model open sessions through the LLM layer described in [llm.md](llm.md), the Answering Agent in [answering.md](answering.md) and the Experiment Agent in [experiment.md](experiment.md).
+The framework layer defines how the four agents talk to each other and runs the online quality gate between drafting and delivery. The agents are owned by different teams, and their roles are described in [architecture.md](architecture.md). Agents that use a language model open sessions through the LLM layer described in [llm.md](llm.md), the Answering Agent in [answering.md](answering.md), the Experiment Agent in [experiment.md](experiment.md) and the Validate Agent in [validation.md](validation.md).
 
 ## Contracts
 
@@ -11,14 +11,14 @@ Every message between agents is a type in `geoqa/contracts/`, and every agent in
 | `data.py` | `QuerySpec`, `DataRef`, `QueryResult`, catalog types, `DataAgent` | framework, Data team |
 | `experiment.py` | `SpecBase`, `spec_adapter`, `ExperimentResult`, `ExperimentAgent` | framework, which also owns the Experiment Agent, and Validate team, which receives `ExperimentResult` through `ReviewRequest` |
 | `answer.py` | `Claim`, `Answer` | framework, Validate team |
-| `review.py` | `Issue`, `ValidationReport`, `ReviewRequest`, `ValidateAgent` | framework, Validate team |
+| `review.py` | `QuestionRecord`, `Condition`, `Issue`, `ClaimVerdict`, `EvidenceRequest`, `EvidenceResponse`, `EvidenceService`, `GraphNode`, `ValidationReport`, `ReviewRequest`, `ValidateAgent` | framework, Validate team, and the Data Agent team for `EvidenceService` |
 | `task.py` | `Step`, `ModelRun`, `TaskContext`, `Delivered`, `Escalated` | framework |
 
 ## Data flow
 
 question → `answer_question` → [Answering appends steps and a draft → Validate reviews a `ReviewRequest` → context saved] × ≤ `max_rounds` → `Delivered` | `Escalated`
 
-`geoqa/pipeline.py:answer_question` runs the loop. In each round a `geoqa/pipeline.py:Answering` implementation records its queries and experiments as steps and adds one draft to the `TaskContext`, the Validate Agent reviews the draft, and `geoqa/store.py:save_context` writes the context as one JSON file per task under the runs directory. A passing review ends the task with `Delivered`. Reaching the round limit without a pass, or a round whose Answering raises `geoqa/pipeline.py:DraftFailed`, ends it with `Escalated`, which hands the full record to human review. The reason goes into `TaskContext.escalation` and the context is saved once more. `geoqa/store.py:load_context` reads a saved context back.
+`geoqa/pipeline.py:answer_question` runs the loop. In each round a `geoqa/pipeline.py:Answering` implementation records its queries and experiments as steps and adds one draft to the `TaskContext`, the Validate Agent reviews the draft, and `geoqa/store.py:save_context` writes the context as one JSON file per task under the runs directory. A passing review ends the task with `Delivered`. Reaching the round limit without a pass, a round whose Answering raises `geoqa/pipeline.py:DraftFailed`, or a revision round that records no new step and draws the same issues as the round before ends it with `Escalated`, which hands the full record to human review. The reason goes into `TaskContext.escalation` and the context is saved once more. `geoqa/store.py:load_context` reads a saved context back.
 
 ## Configuration
 
@@ -59,7 +59,7 @@ question → `answer_question` → [Answering appends steps and a draft → Vali
 
 ## Test stand-ins
 
-`tests/fakes.py:FakeDataAgent` serves the small csv and geojson datasets in `tests/fixtures/` from memory. `tests/fakes_scripted.py` holds scripted Answering and Validate stand-ins that return preset drafts and verdicts, so the gate runs end to end without a model or another team's code. The Answering Agent's own stand-ins are listed in [answering.md](answering.md#testing).
+`tests/fakes.py:FakeDataAgent` serves the small csv and geojson datasets in `tests/fixtures/` from memory. `urban_chunks.csv` is synthetic and reproduces the label counts of the kindergarten review case. `kindergartens.geojson` and `planning_areas.geojson` are data.gov.sg snapshots under the Singapore Open Data Licence, trimmed to the fields and areas the tests use, with the Jurong East boundary repaired by `shapely.make_valid`. `tests/fakes_scripted.py` holds scripted Answering and Validate stand-ins that return preset drafts and verdicts, so the gate runs end to end without a model or another team's code. The Answering Agent's own stand-ins are listed in [answering.md](answering.md#testing).
 
 ## Known limitations
 

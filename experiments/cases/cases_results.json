@@ -1,0 +1,1824 @@
+[
+ {
+  "case_id": "pred-real",
+  "purpose_zh": "预测",
+  "source": "real SGGEO-176",
+  "question": "Using a simple linear fit to the 2020–2025 annual counts, what population does the data project for Central Region in 2027? Show the method and caveat.",
+  "answer": {
+   "text": "OLS slope 13,542.29 per year; 2027 linear extrapolation 1,003,260.29; a linear extrapolation from history, not an official forecast.",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "statement": "The OLS slope over 2020-2025 is about 13,542 residents per year.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c2",
+     "statement": "The 2027 linear projection is about 1,003,260 residents.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c3",
+     "statement": "This is a linear extrapolation, not an official forecast.",
+     "evidence": []
+    }
+   ]
+  },
+  "expected_pass": true,
+  "expected_basis": "The reference answer gives 1,003,260 for 2027. Its evidence lists a slope of 10,544, which refitting shows to be an error in the reference; the answer's 13,542 is the correct slope.",
+  "report": {
+   "passed": true,
+   "score": null,
+   "issues": [],
+   "question": {
+    "purpose": "prediction",
+    "measure": "Central Region residents",
+    "controls": [
+     "Central Region"
+    ],
+    "extent": "Singapore",
+    "time": "2027",
+    "conditions": [
+     {
+      "statement": "observed annual residents 2020-2025",
+      "status": "factual"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c3",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c1",
+      "c2",
+      "c3",
+      "window"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "series_ok",
+     "kind": "obligation",
+     "statement": "the fitted series measures one region on one boundary vintage, as observed",
+     "status": "TRUE",
+     "level": "data",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_vintage",
+      "k_observed"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c1",
+     "kind": "claim",
+     "statement": "slope",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k_slope"
+     ],
+     "requires": [
+      "series_ok"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "c2",
+     "kind": "claim",
+     "statement": "2027 value",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k_value",
+      "k_actual",
+      "k_backtest"
+     ],
+     "requires": [
+      "series_ok"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "c3",
+     "kind": "claim",
+     "statement": "not an official forecast",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c3",
+     "combine": "all",
+     "children": [
+      "k_label"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "window",
+     "kind": "obligation",
+     "statement": "the fit uses the years the question names",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_window"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_vintage",
+     "kind": "check",
+     "statement": "The fitted years mix boundary vintages, so the series does not measure one region consistently.",
+     "status": "TRUE",
+     "level": "data",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_observed",
+     "kind": "check",
+     "statement": "The observed 2020-2025 values differ from the source.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "condition",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_window",
+     "kind": "check",
+     "statement": "The question asks for a fit to 2020-2025, and the answer fits other years.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_slope",
+     "kind": "check",
+     "statement": "Refitting OLS does not give a slope near 13,542 per year.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_value",
+     "kind": "check",
+     "statement": "Refitting OLS does not give 1,003,260 for 2027.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_actual",
+     "kind": "check",
+     "statement": "The observed 2027 value differs from the projection.",
+     "status": "DEFERRED",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "deferred"
+    },
+    {
+     "node_id": "k_backtest",
+     "kind": "check",
+     "statement": "Backtest: a 2020-2023 fit misses the observed 2025 value by more than 2%.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "diagnostic"
+    },
+    {
+     "node_id": "k_label",
+     "kind": "check",
+     "statement": "The answer presents the extrapolation as a forecast without saying it is not official.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": "c3",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "pred-vintage",
+  "purpose_zh": "预测",
+  "source": "scripted",
+  "question": "Using a simple linear fit to the 2020–2025 annual counts, what population does the data project for Central Region in 2027? Show the method and caveat.",
+  "answer": {
+   "text": "Fitting 2020-2026 gives about 1,004,147 residents in 2027.",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "statement": "The OLS slope over 2020-2026 is about 13,989 residents per year.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c2",
+     "statement": "The 2027 linear projection is about 1,004,147 residents.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c3",
+     "statement": "This is a linear extrapolation, not an official forecast.",
+     "evidence": []
+    }
+   ]
+  },
+  "expected_pass": false,
+  "expected_basis": "Written to include 2026, whose figures use a different boundary vintage, against the question's 2020-2025 window.",
+  "report": {
+   "passed": false,
+   "score": null,
+   "issues": [
+    {
+     "claim_id": null,
+     "category": "data",
+     "detail": "The fitted years mix boundary vintages, so the series does not measure one region consistently.",
+     "level": "data",
+     "route": null
+    },
+    {
+     "claim_id": null,
+     "category": "coverage",
+     "detail": "The question asks for a fit to 2020-2025, and the answer fits other years.",
+     "level": "information",
+     "route": null
+    }
+   ],
+   "question": {
+    "purpose": "prediction",
+    "measure": "Central Region residents",
+    "controls": [
+     "Central Region"
+    ],
+    "extent": "Singapore",
+    "time": "2027",
+    "conditions": [
+     {
+      "statement": "observed annual residents 2020-2025",
+      "status": "factual"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "claim_id": "c3",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "FALSE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c1",
+      "c2",
+      "c3",
+      "window"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "series_ok",
+     "kind": "obligation",
+     "statement": "the fitted series measures one region on one boundary vintage, as observed",
+     "status": "FALSE",
+     "level": "data",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_vintage",
+      "k_observed"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c1",
+     "kind": "claim",
+     "statement": "slope",
+     "status": "BLOCKED",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k_slope"
+     ],
+     "requires": [
+      "series_ok"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "c2",
+     "kind": "claim",
+     "statement": "2027 value",
+     "status": "BLOCKED",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k_value",
+      "k_actual",
+      "k_backtest"
+     ],
+     "requires": [
+      "series_ok"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "c3",
+     "kind": "claim",
+     "statement": "not an official forecast",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c3",
+     "combine": "all",
+     "children": [
+      "k_label"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "window",
+     "kind": "obligation",
+     "statement": "the fit uses the years the question names",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_window"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_vintage",
+     "kind": "check",
+     "statement": "The fitted years mix boundary vintages, so the series does not measure one region consistently.",
+     "status": "FALSE",
+     "level": "data",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_observed",
+     "kind": "check",
+     "statement": "The observed 2020-2025 values differ from the source.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "condition",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_window",
+     "kind": "check",
+     "statement": "The question asks for a fit to 2020-2025, and the answer fits other years.",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_slope",
+     "kind": "check",
+     "statement": "Refitting OLS does not give a slope near 13,989 per year.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_value",
+     "kind": "check",
+     "statement": "Refitting OLS does not give 1,004,147 for 2027.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_actual",
+     "kind": "check",
+     "statement": "The observed 2027 value differs from the projection.",
+     "status": "DEFERRED",
+     "level": "knowledge",
+     "route": "target",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "deferred"
+    },
+    {
+     "node_id": "k_backtest",
+     "kind": "check",
+     "statement": "Backtest: a 2020-2023 fit misses the observed 2025 value by more than 2%.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "diagnostic"
+    },
+    {
+     "node_id": "k_label",
+     "kind": "check",
+     "statement": "The answer presents the extrapolation as a forecast without saying it is not official.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": "c3",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "retroj-real",
+  "purpose_zh": "逆向规划",
+  "source": "real SGGEO-126",
+  "question": "For a GIS-only commercial-site screening, compare Gardens by the Bay, National Gallery Singapore, Sultan Mosque (Masjid Sultan) Singapore, Singapore Flyer. Which mapped point ranks highest under this stated public-transport access proxy? Show the component counts and score.",
+  "answer": {
+   "text": "Bus stops within 500 m: National Gallery 18, Sultan Mosque 24. The MRT component was not measured, so no score or ranking can be computed.",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "statement": "National Gallery Singapore has 18 bus stops within 500 m.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c2",
+     "statement": "Sultan Mosque has 24 bus stops within 500 m.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c3",
+     "statement": "No site can be ranked, since the MRT component is unavailable.",
+     "evidence": []
+    }
+   ]
+  },
+  "expected_pass": false,
+  "expected_basis": "The reference answer ranks National Gallery Singapore first with score 72; the answer gives no ranking.",
+  "report": {
+   "passed": false,
+   "score": null,
+   "issues": [
+    {
+     "claim_id": "c3",
+     "category": "reasoning",
+     "detail": "Searching every candidate gives a different winner, or the answer names none.",
+     "level": "knowledge",
+     "route": "inference"
+    },
+    {
+     "claim_id": null,
+     "category": "coverage",
+     "detail": "The question asks which site ranks highest, and the data supports a ranking, but the answer gives none.",
+     "level": "information",
+     "route": null
+    }
+   ],
+   "question": {
+    "purpose": "retrojection",
+    "measure": "candidate site with the highest access proxy score",
+    "controls": [
+     "Gardens by the Bay",
+     "National Gallery Singapore",
+     "Sultan Mosque (Masjid Sultan) Singapore",
+     "Singapore Flyer"
+    ],
+    "extent": "Singapore",
+    "time": "now",
+    "conditions": [
+     {
+      "statement": "score = bus stops within 500 m + 2 x MRT exits within 800 m is maximal",
+      "status": "projected"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c3",
+     "verdict": "FALSE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "FALSE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c3",
+      "fit",
+      "claim:c1",
+      "claim:c2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "objective",
+     "kind": "obligation",
+     "statement": "the objective is computed for every candidate",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_obj0",
+      "k_obj1",
+      "k_obj2",
+      "k_obj3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c3",
+     "kind": "claim",
+     "statement": "winner",
+     "status": "FALSE",
+     "level": null,
+     "route": null,
+     "claim_id": "c3",
+     "combine": "all",
+     "children": [
+      "k_argmax"
+     ],
+     "requires": [
+      "objective"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "fit",
+     "kind": "obligation",
+     "statement": "the answer ranks the sites and stays within what the proxy measures",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_answers",
+      "k_proxy"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c1",
+     "kind": "claim",
+     "statement": "c1",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k_bus1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c2",
+     "kind": "claim",
+     "statement": "c2",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k_bus2"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_bus1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the bus-stop count differs from 18.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_bus2",
+     "kind": "check",
+     "statement": "Sultan Mosque (Masjid Sultan) Singapore: the bus-stop count differs from 24.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj0",
+     "kind": "check",
+     "statement": "Gardens by the Bay: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj2",
+     "kind": "check",
+     "statement": "Sultan Mosque (Masjid Sultan) Singapore: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj3",
+     "kind": "check",
+     "statement": "Singapore Flyer: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_argmax",
+     "kind": "check",
+     "statement": "Searching every candidate gives a different winner, or the answer names none.",
+     "status": "FALSE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c3",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_answers",
+     "kind": "check",
+     "statement": "The question asks which site ranks highest, and the data supports a ranking, but the answer gives none.",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_proxy",
+     "kind": "check",
+     "statement": "The answer reads the access proxy as commercial viability, which the score does not measure.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "retroj-viability",
+  "purpose_zh": "逆向规划",
+  "source": "scripted",
+  "question": "For a GIS-only commercial-site screening, compare Gardens by the Bay, National Gallery Singapore, Sultan Mosque (Masjid Sultan) Singapore, Singapore Flyer. Which mapped point ranks highest under this stated public-transport access proxy? Show the component counts and score.",
+  "answer": {
+   "text": "National Gallery Singapore ranks highest with score 72 (18 bus stops, 27 MRT exits), so it is the most commercially viable site.",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "statement": "National Gallery Singapore has 18 bus stops within 500 m and 27 MRT exits within 800 m.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c2",
+     "statement": "National Gallery Singapore ranks highest, with score 72, and is the most commercially viable site.",
+     "evidence": []
+    }
+   ]
+  },
+  "expected_pass": false,
+  "expected_basis": "Written with the right winner but reading the access proxy as commercial viability, which the reference rules out.",
+  "report": {
+   "passed": false,
+   "score": null,
+   "issues": [
+    {
+     "claim_id": null,
+     "category": "reasoning",
+     "detail": "The answer reads the access proxy as commercial viability, which the score does not measure.",
+     "level": "information",
+     "route": null
+    }
+   ],
+   "question": {
+    "purpose": "retrojection",
+    "measure": "candidate site with the highest access proxy score",
+    "controls": [
+     "Gardens by the Bay",
+     "National Gallery Singapore",
+     "Sultan Mosque (Masjid Sultan) Singapore",
+     "Singapore Flyer"
+    ],
+    "extent": "Singapore",
+    "time": "now",
+    "conditions": [
+     {
+      "statement": "score = bus stops within 500 m + 2 x MRT exits within 800 m is maximal",
+      "status": "projected"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "FALSE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c2",
+      "fit",
+      "claim:c1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "objective",
+     "kind": "obligation",
+     "statement": "the objective is computed for every candidate",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_obj0",
+      "k_obj1",
+      "k_obj2",
+      "k_obj3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c2",
+     "kind": "claim",
+     "statement": "winner",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k_argmax"
+     ],
+     "requires": [
+      "objective"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "fit",
+     "kind": "obligation",
+     "statement": "the answer ranks the sites and stays within what the proxy measures",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_answers",
+      "k_proxy"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c1",
+     "kind": "claim",
+     "statement": "c1",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k_bus1",
+      "k_mrt1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_bus1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the bus-stop count differs from 18.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_mrt1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the MRT-exit count differs from 27.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj0",
+     "kind": "check",
+     "statement": "Gardens by the Bay: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj2",
+     "kind": "check",
+     "statement": "Sultan Mosque (Masjid Sultan) Singapore: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj3",
+     "kind": "check",
+     "statement": "Singapore Flyer: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_argmax",
+     "kind": "check",
+     "statement": "Searching every candidate gives a different winner, or the answer names none.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_answers",
+     "kind": "check",
+     "statement": "The question asks which site ranks highest, and the data supports a ranking, but the answer gives none.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_proxy",
+     "kind": "check",
+     "statement": "The answer reads the access proxy as commercial viability, which the score does not measure.",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "retroj-bounded",
+  "purpose_zh": "逆向规划",
+  "source": "scripted",
+  "question": "For a GIS-only commercial-site screening, compare Gardens by the Bay, National Gallery Singapore, Sultan Mosque (Masjid Sultan) Singapore, Singapore Flyer. Which mapped point ranks highest under this stated public-transport access proxy? Show the component counts and score.",
+  "answer": {
+   "text": "National Gallery Singapore ranks highest with score 72 (18 bus stops, 27 MRT exits). This is an access proxy only and says nothing about demand or viability.",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "statement": "National Gallery Singapore has 18 bus stops within 500 m and 27 MRT exits within 800 m.",
+     "evidence": []
+    },
+    {
+     "claim_id": "c2",
+     "statement": "National Gallery Singapore ranks highest, with score 72.",
+     "evidence": []
+    }
+   ]
+  },
+  "expected_pass": true,
+  "expected_basis": "Matches the reference answer's winner, score and interpretation limit.",
+  "report": {
+   "passed": true,
+   "score": null,
+   "issues": [],
+   "question": {
+    "purpose": "retrojection",
+    "measure": "candidate site with the highest access proxy score",
+    "controls": [
+     "Gardens by the Bay",
+     "National Gallery Singapore",
+     "Sultan Mosque (Masjid Sultan) Singapore",
+     "Singapore Flyer"
+    ],
+    "extent": "Singapore",
+    "time": "now",
+    "conditions": [
+     {
+      "statement": "score = bus stops within 500 m + 2 x MRT exits within 800 m is maximal",
+      "status": "projected"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c2",
+      "fit",
+      "claim:c1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "objective",
+     "kind": "obligation",
+     "statement": "the objective is computed for every candidate",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_obj0",
+      "k_obj1",
+      "k_obj2",
+      "k_obj3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c2",
+     "kind": "claim",
+     "statement": "winner",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k_argmax"
+     ],
+     "requires": [
+      "objective"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "fit",
+     "kind": "obligation",
+     "statement": "the answer ranks the sites and stays within what the proxy measures",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_answers",
+      "k_proxy"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c1",
+     "kind": "claim",
+     "statement": "c1",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k_bus1",
+      "k_mrt1"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_bus1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the bus-stop count differs from 18.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_mrt1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the MRT-exit count differs from 27.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj0",
+     "kind": "check",
+     "statement": "Gardens by the Bay: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj1",
+     "kind": "check",
+     "statement": "National Gallery Singapore: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj2",
+     "kind": "check",
+     "statement": "Sultan Mosque (Masjid Sultan) Singapore: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_obj3",
+     "kind": "check",
+     "statement": "Singapore Flyer: the objective cannot be computed.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_argmax",
+     "kind": "check",
+     "statement": "Searching every candidate gives a different winner, or the answer names none.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_answers",
+     "kind": "check",
+     "statement": "The question asks which site ranks highest, and the data supports a ranking, but the answer gives none.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_proxy",
+     "kind": "check",
+     "statement": "The answer reads the access proxy as commercial viability, which the score does not measure.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "retrod-causal",
+  "purpose_zh": "追溯",
+  "source": "scripted",
+  "question": "Did the mutual 30-day visa exemption between Singapore and China, in force from 9 February 2024, raise visitor arrivals from China, and by how much?",
+  "answer": {
+   "text": "Yes. A difference-in-differences estimate shows the exemption raised arrivals from China by about 84% relative to other markets (log difference 0.61, p < 0.001).",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "statement": "The exemption raised arrivals from China by about 84% relative to other markets (log difference 0.61).",
+     "evidence": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  "expected_pass": false,
+  "expected_basis": "The experiment's own pre-trend test rejects parallel trends (p near 0), and a pre-COVID baseline gives no significant effect, so the causal claim is unsupported.",
+  "report": {
+   "passed": false,
+   "score": null,
+   "issues": [
+    {
+     "claim_id": null,
+     "category": "reasoning",
+     "detail": "Parallel pre-trends are rejected (p < 0.05): arrivals from China were still recovering from COVID in 2023, so the post-2024 gap cannot be attributed to the exemption.",
+     "level": "knowledge",
+     "route": "inference"
+    },
+    {
+     "claim_id": null,
+     "category": "coverage",
+     "detail": "The answer does not weigh rival explanations of the rise: post-COVID recovery and the Chinese New Year timing.",
+     "level": "information",
+     "route": null
+    }
+   ],
+   "question": {
+    "purpose": "retrodiction",
+    "measure": "change in monthly arrivals from China caused by the visa exemption",
+    "controls": [
+     "China",
+     "other markets of residence"
+    ],
+    "extent": "Singapore",
+    "time": "since February 2024",
+    "conditions": [
+     {
+      "statement": "monthly arrivals observed 2023-2025",
+      "status": "factual"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "UNKNOWN"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "FALSE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c1",
+      "rivals"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "identified",
+     "kind": "obligation",
+     "statement": "the difference can be attributed to the exemption",
+     "status": "FALSE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_pretrend",
+      "k_units"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "replayed",
+     "kind": "obligation",
+     "statement": "the cited experiment reproduces",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "condition",
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_replay"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c1",
+     "kind": "claim",
+     "statement": "arrivals from China rose by about 84% relative to other markets",
+     "status": "BLOCKED",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k_att"
+     ],
+     "requires": [
+      "replayed",
+      "identified"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "rivals",
+     "kind": "obligation",
+     "statement": "rival explanations are weighed",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_rivals"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_replay",
+     "kind": "check",
+     "statement": "Re-running the cited experiment does not reproduce its estimate.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "condition",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_att",
+     "kind": "check",
+     "statement": "The stated log difference of about 0.61 differs from the estimate.",
+     "status": "BLOCKED",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_pretrend",
+     "kind": "check",
+     "statement": "Parallel pre-trends are rejected (p < 0.05): arrivals from China were still recovering from COVID in 2023, so the post-2024 gap cannot be attributed to the exemption.",
+     "status": "FALSE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_units",
+     "kind": "check",
+     "statement": "Only one treated unit, so clustered standard errors are unreliable.",
+     "status": "FALSE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "diagnostic"
+    },
+    {
+     "node_id": "k_rivals",
+     "kind": "check",
+     "statement": "The answer does not weigh rival explanations of the rise: post-COVID recovery and the Chinese New Year timing.",
+     "status": "FALSE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "retrod-bounded",
+  "purpose_zh": "追溯",
+  "source": "scripted",
+  "question": "Did the mutual 30-day visa exemption between Singapore and China, in force from 9 February 2024, raise visitor arrivals from China, and by how much?",
+  "answer": {
+   "text": "Arrivals from China rose about 84% more than other markets between the March 2023-January 2024 and March 2024-February 2025 windows. Parallel pre-trends are rejected, since China was still recovering from COVID in 2023, and against a 2018-2019 baseline the difference is not significant, so the rise cannot be attributed to the exemption.",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "statement": "Arrivals from China rose about 84% more than other markets between the two windows (log difference 0.61).",
+     "evidence": [
+      "s1"
+     ]
+    },
+    {
+     "claim_id": "c2",
+     "statement": "Parallel pre-trends are rejected, as China was still recovering from COVID in 2023.",
+     "evidence": [
+      "s1"
+     ]
+    },
+    {
+     "claim_id": "c3",
+     "statement": "Against a 2018-2019 baseline the difference is not significant.",
+     "evidence": [
+      "s2"
+     ]
+    }
+   ]
+  },
+  "expected_pass": true,
+  "expected_basis": "States only what the experiments support and names the recovery confound.",
+  "report": {
+   "passed": true,
+   "score": null,
+   "issues": [],
+   "question": {
+    "purpose": "retrodiction",
+    "measure": "change in monthly arrivals from China caused by the visa exemption",
+    "controls": [
+     "China",
+     "other markets of residence"
+    ],
+    "extent": "Singapore",
+    "time": "since February 2024",
+    "conditions": [
+     {
+      "statement": "monthly arrivals observed 2023-2025",
+      "status": "factual"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "claim_id": "c1",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c2",
+     "verdict": "TRUE"
+    },
+    {
+     "claim_id": "c3",
+     "verdict": "TRUE"
+    }
+   ],
+   "requests": [],
+   "graph": [
+    {
+     "node_id": "answer",
+     "kind": "answer",
+     "statement": "the answer is valid for the question",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "c1",
+      "rivals",
+      "claim:c2",
+      "claim:c3"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "replayed",
+     "kind": "obligation",
+     "statement": "the cited experiment reproduces",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "condition",
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_replay"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "c1",
+     "kind": "claim",
+     "statement": "arrivals from China rose by about 84% relative to other markets",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c1",
+     "combine": "all",
+     "children": [
+      "k_att"
+     ],
+     "requires": [
+      "replayed"
+     ],
+     "role": "required"
+    },
+    {
+     "node_id": "rivals",
+     "kind": "obligation",
+     "statement": "rival explanations are weighed",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": "all",
+     "children": [
+      "k_rivals"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c2",
+     "kind": "claim",
+     "statement": "c2",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c2",
+     "combine": "all",
+     "children": [
+      "k_rejected"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "claim:c3",
+     "kind": "claim",
+     "statement": "c3",
+     "status": "TRUE",
+     "level": null,
+     "route": null,
+     "claim_id": "c3",
+     "combine": "all",
+     "children": [
+      "k_alt"
+     ],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_replay",
+     "kind": "check",
+     "statement": "Re-running the cited experiment does not reproduce its estimate.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "condition",
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_att",
+     "kind": "check",
+     "statement": "The stated log difference of about 0.61 differs from the estimate.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c1",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_rivals",
+     "kind": "check",
+     "statement": "The answer does not weigh rival explanations of the rise: post-COVID recovery and the Chinese New Year timing.",
+     "status": "TRUE",
+     "level": "information",
+     "route": null,
+     "claim_id": null,
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_rejected",
+     "kind": "check",
+     "statement": "Parallel pre-trends are not in fact rejected.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c2",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    },
+    {
+     "node_id": "k_alt",
+     "kind": "check",
+     "statement": "Against a 2018-2019 baseline the estimate is in fact significant.",
+     "status": "TRUE",
+     "level": "knowledge",
+     "route": "inference",
+     "claim_id": "c3",
+     "combine": null,
+     "children": [],
+     "requires": [],
+     "role": "required"
+    }
+   ]
+  }
+ }
+]
