@@ -232,10 +232,33 @@ class Validator:
                 observed[check_id] = check.observe(obtained)
             if check.comparison is None:
                 return "TRUE" if check.test(obtained) else fail(check)
-            value = check.comparison.compute(obtained)
+            try:
+                value = check.comparison.compute(obtained)
+            except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+                # A malformed, ambiguous, or nonnumeric source expression is a
+                # check-level inability to verify the claim, not a failure of
+                # the whole review request. Preserve the reason in the report.
+                value = Unavailable(
+                    f"Could not evaluate this check from the supplied evidence "
+                    f"({type(exc).__name__}: {exc})."
+                )
+            if isinstance(value, Unavailable):
+                issues.append(Issue(claim_id=check.claim_id, category="other", level=check.level,
+                                    route=check.route, detail=str(value)))
+                return "UNKNOWN"
             computed[check_id] = show(value)
             observed.setdefault(check_id, computed[check_id])
-            return "TRUE" if holds(check.comparison.op, check.comparison.stated, value) else fail(check)
+            try:
+                matches = holds(check.comparison.op, check.comparison.stated, value)
+            except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+                issues.append(Issue(
+                    claim_id=check.claim_id, category="other", level=check.level,
+                    route=check.route,
+                    detail=("Could not compare this claim with the supplied evidence "
+                            f"({type(exc).__name__}: {exc})."),
+                ))
+                return "UNKNOWN"
+            return "TRUE" if matches else fail(check)
 
         status = evaluate(ROOT, nodes, leaf, roles)
 
@@ -243,7 +266,7 @@ class Validator:
         for cid in claim_ids:
             node_id = _claim_node(nodes, cid)
             verdicts.append(ClaimVerdict(claim_id=cid, verdict=as_verdict(status[node_id]),
-                                         evidence=list(evidence[cid].values())))
+                                         role=nodes[node_id].role, evidence=list(evidence[cid].values())))
             if not nodes[node_id].children and not nodes[node_id].requires:
                 issues.append(Issue(claim_id=cid, category="data", level="knowledge",
                                     detail="no check ties this claim to evidence"))
@@ -310,8 +333,12 @@ def _structure(given: list[Node], checks: dict[str, Check], claim_ids: list[str]
         raise ValueError("two nodes stand for the same claim")
     for cid in claim_ids:
         if cid not in claimed:
-            own = tuple(i for i, c in checks.items() if c.claim_id == cid and i not in named)
-            nodes[f"claim:{cid}"] = Node(f"claim:{cid}", "claim", cid, own, claim_id=cid)
+            own_checks = [(i, c) for i, c in checks.items() if c.claim_id == cid and i not in named]
+            own = tuple(i for i, _ in own_checks)
+            role = ("diagnostic" if own_checks and all(c.role == "diagnostic" for _, c in own_checks)
+                    else "deferred" if own_checks and all(c.role == "deferred" for _, c in own_checks)
+                    else "required")
+            nodes[f"claim:{cid}"] = Node(f"claim:{cid}", "claim", cid, own, claim_id=cid, role=role)
     contained = {c for n in nodes.values() for c in n.children}
     required = {r for n in nodes.values() for r in n.requires}
     # A node named only as a requirement is a precondition of what requires it, not an

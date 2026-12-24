@@ -1,6 +1,8 @@
 secrets/
 runs/
 .venv/
+.runtime-deps/
+.cache/
 __pycache__/
 *.pyc
 .pytest_cache/

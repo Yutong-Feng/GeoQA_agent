@@ -146,10 +146,12 @@ class OpenAICompatSession:
         self._messages.extend([*turn, assistant])
         # Every tool call needs a result next turn, even one cut off by the token limit.
         self._pending = [c.id for c in calls]
+        cached_input_tokens = int(getattr(getattr(response.usage, "prompt_tokens_details", None), "cached_tokens", 0) or 0)
         return Reply(
             text=message.content or "",
             tool_calls=calls,
             stop=stop,
             input_tokens=response.usage.prompt_tokens,
+            cached_input_tokens=cached_input_tokens,
             output_tokens=response.usage.completion_tokens,
         )

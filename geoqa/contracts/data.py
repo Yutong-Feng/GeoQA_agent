@@ -41,7 +41,7 @@ class Filter(Contract):
     """Attribute condition `field op value`. Membership ops take a list, the others a scalar."""
 
     field: str
-    op: Literal["==", "!=", "<", "<=", ">", ">=", "in", "not_in"]
+    op: Literal["==", "!=", "<", "<=", ">", ">=", "in", "not_in", "contains"]
     value: Scalar | list[Scalar]
 
     @model_validator(mode="after")

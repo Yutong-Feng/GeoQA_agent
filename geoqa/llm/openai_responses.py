@@ -175,10 +175,12 @@ class OpenAIResponsesSession:
         self._items.extend([*turn, *output])
         # Every function call needs an output next turn, even one cut off by the token limit.
         self._pending = [c.id for c in calls]
+        cached_input_tokens = int(getattr(getattr(response.usage, "input_tokens_details", None), "cached_tokens", 0) or 0)
         return Reply(
             text="\n".join(p.text for p in parts if p.type == "output_text"),
             tool_calls=calls,
             stop=stop,
             input_tokens=response.usage.input_tokens,
+            cached_input_tokens=cached_input_tokens,
             output_tokens=response.usage.output_tokens,
         )

@@ -61,7 +61,8 @@ class Reply:
         text: Visible text, empty when the turn only calls tools.
         tool_calls: Calls to run before the next turn, in the order the model made them.
         stop: Why the turn ended. `tool_use` implies a non-empty `tool_calls`.
-        input_tokens: Prompt tokens of this turn, cached ones included.
+        input_tokens: Total prompt tokens, cached and uncached.
+        cached_input_tokens: Prompt tokens served from cache; excluded from token budgets.
         output_tokens: Generated tokens of this turn, reasoning included.
     """
 
@@ -70,6 +71,7 @@ class Reply:
     stop: StopReason
     input_tokens: int
     output_tokens: int
+    cached_input_tokens: int = 0
 
 
 class ChatSession(Protocol):

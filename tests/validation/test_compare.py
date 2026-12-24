@@ -13,6 +13,9 @@ ROWS = lambda e: len(e["x"].frame)  # noqa: E731  the fixture query returns one 
 @pytest.mark.parametrize("op, stated, computed, expected", [
     ("same", "Exit B", "EXIT_B", True),
     ("same", "Exit B", "Exit C", False),
+    ("same", '["103.8435094, 1.2838806", 796.3]', ["103.8435094, 1.2838806", 796.34], True),
+    ("same", '["103.8435094, 1.2838806", 796.3]', ["103.8435094, 1.2838806", 812.0], False),
+    ("same", '["Exit A", [103.8435, 1.2839]]', ["EXIT_A", [103.84351, 1.28389]], True),
     ("set", ["10141", "10149"], ["10149", "10141"], True),
     ("set", ["10141"], ["10141", "10149"], False),
     ("count", 19, 19.0, True),

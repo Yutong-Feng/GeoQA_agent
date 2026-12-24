@@ -80,6 +80,7 @@ class ClaimVerdict(Contract):
 
     claim_id: str
     verdict: Verdict
+    role: Literal["required", "diagnostic", "deferred"] = "required"
     evidence: list[DataRef] = []  # every replay and query the validator ran for this claim
 
 
@@ -173,7 +174,7 @@ class ValidationReport(Contract):
     def _failure_has_issues(self) -> "ValidationReport":
         if not self.passed and not self.issues:
             raise ValueError("a failing report must list at least one issue")
-        if self.passed and any(v.verdict != "TRUE" for v in self.verdicts):
+        if self.passed and any(v.role == "required" and v.verdict != "TRUE" for v in self.verdicts):
             raise ValueError("a passing report cannot hold a claim that is FALSE or UNKNOWN")
         return self
 

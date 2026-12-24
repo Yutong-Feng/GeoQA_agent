@@ -69,9 +69,10 @@ def test_tool_loop_builds_requests_and_replays_thinking_verbatim():
     reply = session.send("Did traffic fall?")
     assert reply.stop == "tool_use"
     assert reply.text == "Checking the data."
+    assert reply.cached_input_tokens == 100
     (call,) = reply.tool_calls
     assert (call.id, call.name, json.loads(call.arguments)) == ("toolu_1", "query_data", TOOL_USE["input"])
-    assert (reply.input_tokens, reply.output_tokens) == (117, 5)
+    assert (reply.input_tokens, reply.cached_input_tokens, reply.output_tokens) == (117, 100, 5)
 
     first = api.body(0)
     assert first["model"] == "claude-opus-5-5"

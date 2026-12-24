@@ -63,7 +63,8 @@ Singapore Government open-data records:
 The rainfall example bundled in this repository is a small snapshot; it is not
 currently included in the Hugging Face `source_data/` listing, so obtain an
 updated copy from its official data.gov.sg page if you need current values.
-The adapter reads local CSV/GeoJSON files from its configured directory; it
+The adapter reads local CSV/GeoJSON files and World Bank API JSON snapshots
+from its configured directory; it
 does not call Hugging Face, data.gov.sg, or a hosted model service while
 answering structured `/query` requests.
 
@@ -76,13 +77,17 @@ export QTROUTE_SINGAPORE_DATA_DIR="/path/to/Benchmark/source_data"
 .venv/bin/uvicorn geoqa.data_agent.api:app --host 127.0.0.1 --port 8080
 ```
 
-Without `QTROUTE_SINGAPORE_CATALOG`, every CSV and GeoJSON file under that
-directory is registered automatically and is available from `GET /datasets`,
+Without `QTROUTE_SINGAPORE_CATALOG`, every CSV, GeoJSON, and supported World
+Bank API JSON file under that directory is registered automatically and is available from `GET /datasets`,
 `POST /query`, and `POST /fetch`. To assign curated dataset IDs and extra
 metadata, set `QTROUTE_SINGAPORE_CATALOG` to a TOML catalog. Each
 `[datasets.<id>]` entry registers one existing file relative to the data
 directory and can declare `description`, `time_field`, `time_format`, and
 per-field `units`. The server rejects files outside the configured directory.
+World Bank JSON support expects the API's `[metadata, observations]` shape;
+observations are flattened to table columns such as `country_id`,
+`country_value`, `date`, and `value`. Other JSON layouts are rejected instead
+of being guessed.
 The example catalog registers fire stations and planning area boundaries; it
 does not generate or substitute missing data.
 

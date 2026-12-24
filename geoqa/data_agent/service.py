@@ -2,6 +2,8 @@
 from datetime import datetime, timezone
 import hashlib
 from io import BytesIO
+from html.parser import HTMLParser
+import json
 from pathlib import Path
 import operator
 import tomllib
@@ -16,7 +18,70 @@ DEFAULT_DATA = Path(__file__).with_name("singapore")
 RAINFALL = "rainfall_monthly_highest_daily_total"
 OPS = {"==": operator.eq, "!=": operator.ne, "<": operator.lt, "<=": operator.le,
        ">": operator.gt, ">=": operator.ge, "in": lambda col, vals: col.isin(vals),
-       "not_in": lambda col, vals: ~col.isin(vals)}
+       "not_in": lambda col, vals: ~col.isin(vals),
+       "contains": lambda col, value: col.astype("string").str.contains(
+           str(value), case=False, regex=False, na=False)}
+
+
+class _DescriptionTableParser(HTMLParser):
+    """Extract KML-converter property tables embedded in GeoJSON Description."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.header = None
+        self.cell_kind = None
+        self.cell_parts = []
+        self.values = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"th", "td"}:
+            self.cell_kind = tag
+            self.cell_parts = []
+
+    def handle_data(self, data):
+        if self.cell_kind:
+            self.cell_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag != self.cell_kind:
+            return
+        value = " ".join("".join(self.cell_parts).split())
+        if tag == "th":
+            self.header = value
+        elif tag == "td" and self.header and self.header.casefold() != "attributes":
+            self.values[self.header] = value or None
+        self.cell_kind = None
+        self.cell_parts = []
+
+
+def _expand_description_tables(frame):
+    """Expose HTML-encoded source attributes as columns without changing files."""
+    if "Description" not in frame.columns:
+        return frame
+    parsed = []
+    for value in frame["Description"]:
+        parser = _DescriptionTableParser()
+        if isinstance(value, str) and "<table" in value.casefold():
+            try:
+                parser.feed(value)
+                parser.close()
+            except Exception:
+                parser.values = {}
+        parsed.append(parser.values)
+    if not any(parsed):
+        return frame
+    frame = frame.copy()
+    names = sorted({field for values in parsed for field in values})
+    for field in names:
+        if field not in frame.columns:
+            frame[field] = [values.get(field) for values in parsed]
+    # GeoJSON produced from KML often replaces actual names with synthetic kml_N
+    # labels. Retain that source identifier and make the embedded source NAME the
+    # user-facing Name where it exists.
+    if "NAME" in frame.columns and "Name" in frame.columns:
+        frame["KML_NAME"] = frame["Name"]
+        frame["Name"] = frame["NAME"].where(frame["NAME"].notna(), frame["Name"])
+    return frame
 
 
 class SingaporeDataAgent:
@@ -30,7 +95,7 @@ class SingaporeDataAgent:
         else:
             entries = {}
             for path in sorted(self.root.rglob("*")):
-                if not path.is_file() or path.suffix.lower() not in {".csv", ".geojson"}:
+                if not path.is_file() or path.suffix.lower() not in {".csv", ".geojson", ".json"}:
                     continue
                 relative_path = path.relative_to(self.root)
                 dataset_id = relative_path.with_suffix("").as_posix().replace("/", "__")
@@ -48,7 +113,7 @@ class SingaporeDataAgent:
             path = (self.root / info["file"]).resolve(strict=True)
             if not path.is_relative_to(self.root) or not path.is_file():
                 raise ValueError(f"Dataset {name!r} must refer to a file inside the data directory.")
-            if path.suffix.lower() not in {".csv", ".geojson"}:
+            if path.suffix.lower() not in {".csv", ".geojson", ".json"}:
                 raise ValueError(f"Unsupported source format for {name!r}.")
             self.sources[name] = path
             self.metadata[name] = info
@@ -66,6 +131,16 @@ class SingaporeDataAgent:
         content = path.read_bytes()
         if path.suffix.lower() == ".geojson":
             frame = gpd.read_file(BytesIO(content), driver="GeoJSON")
+            frame = _expand_description_tables(frame)
+        elif path.suffix.lower() == ".json":
+            # World Bank API snapshots use [metadata, observations]. Keep the
+            # flattened source fields stable and expose only observation rows.
+            payload = json.loads(content)
+            if (not isinstance(payload, list) or len(payload) < 2
+                    or not isinstance(payload[1], list)
+                    or any(not isinstance(row, dict) for row in payload[1])):
+                raise ValueError(f"Unsupported JSON table structure in {path.name!r}.")
+            frame = pd.json_normalize(payload[1], sep="_")
         else:
             frame = pd.read_csv(BytesIO(content))
         info = self.metadata[name]

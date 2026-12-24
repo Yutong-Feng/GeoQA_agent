@@ -131,8 +131,8 @@ class AnthropicSession:
             text="\n".join(b.text for b in response.content if b.type == "text"),
             tool_calls=calls,
             stop=_STOPS[response.stop_reason],
-            input_tokens=usage.input_tokens
-            + (usage.cache_read_input_tokens or 0)
+            input_tokens=usage.input_tokens + (usage.cache_read_input_tokens or 0)
             + (usage.cache_creation_input_tokens or 0),
+            cached_input_tokens=usage.cache_read_input_tokens or 0,
             output_tokens=usage.output_tokens,
         )

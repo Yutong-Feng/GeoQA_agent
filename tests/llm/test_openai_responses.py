@@ -97,9 +97,10 @@ def test_tool_loop_replays_output_items_verbatim():
 
     reply = session.send("Did traffic fall?")
     assert (reply.stop, reply.text) == ("tool_use", "Checking.")
+    assert reply.cached_input_tokens == 10
     (call,) = reply.tool_calls
     assert (call.id, call.name, call.arguments) == ("call_1", "query_data", '{"dataset": "traffic"}')
-    assert (reply.input_tokens, reply.output_tokens) == (30, 7)
+    assert (reply.input_tokens, reply.cached_input_tokens, reply.output_tokens) == (30, 10, 7)
 
     first = api.body(0)
     assert api.requests[0].url.path == "/v1/responses"

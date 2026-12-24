@@ -60,6 +60,7 @@ def test_tool_loop_builds_requests_and_replays_explicitly():
 
     reply = session.send("Did traffic fall?")
     assert (reply.stop, reply.text) == ("tool_use", "Checking.")
+    assert reply.cached_input_tokens == 0
     (call,) = reply.tool_calls
     assert (call.id, call.name, call.arguments) == ("call_1", "query_data", '{"dataset": "traffic"}')
     assert (reply.input_tokens, reply.output_tokens) == (30, 7)
@@ -112,6 +113,13 @@ def test_tool_messages_keep_order_and_mark_errors():
         {"role": "tool", "tool_call_id": "call_2", "content": "ERROR: bad spec"},
         {"role": "tool", "tool_call_id": "call_1", "content": "ok"},
     ]
+
+
+def test_cached_input_usage_is_reported_separately():
+    usage = {"prompt_tokens": 30, "completion_tokens": 7, "total_tokens": 37,
+             "prompt_tokens_details": {"cached_tokens": 12}}
+    reply = FakeAPI(_completion({"content": "cached"}, "stop", usage=usage)).session().send("q")
+    assert (reply.input_tokens, reply.cached_input_tokens, reply.output_tokens) == (30, 12, 7)
 
 
 def test_malformed_arguments_pass_through_raw():

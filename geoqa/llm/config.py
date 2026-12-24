@@ -8,6 +8,7 @@ from typing import Any, Literal
 
 import anthropic
 import openai
+import httpx2
 from pydantic import BaseModel, ConfigDict, model_validator
 
 from geoqa.llm.anthropic_chat import AnthropicSession
@@ -25,6 +26,7 @@ class Profile(BaseModel):
     model: str
     key: str  # entry name in the API key file
     base_url: str | None = None  # None uses the SDK's default endpoint
+    client_max_retries: int | None = None  # None keeps the SDK default
     options: dict[str, Any] = {}  # passed verbatim as keyword arguments to every SDK call
 
 
@@ -105,7 +107,18 @@ class SessionFactory:
         if profile.provider == "anthropic":
             client = anthropic.Anthropic(api_key=key, base_url=profile.base_url)
             return AnthropicSession(client, profile.model, system, tools, profile.options)
-        client = openai.OpenAI(api_key=key, base_url=profile.base_url)
+        # Baseline reviews can wait in the shared model-center queue for tens of
+        # minutes. Keep a finite connection-establishment deadline, but do not
+        # discard an already-dispatched model request because the queue/read took
+        # longer than the SDK's 10-minute default.
+        client_args = {
+            "api_key": key,
+            "base_url": profile.base_url,
+            "timeout": httpx2.Timeout(None, connect=30.0),
+        }
+        if profile.client_max_retries is not None:
+            client_args["max_retries"] = profile.client_max_retries
+        client = openai.OpenAI(**client_args)
         if profile.provider == "openai_responses":
             return OpenAIResponsesSession(client, profile.model, system, tools, profile.options)
         return OpenAICompatSession(client, profile.model, system, tools, profile.options)
