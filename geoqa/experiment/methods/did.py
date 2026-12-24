@@ -9,7 +9,6 @@ covariates. Standard errors are clustered by unit. Every treated unit starts tre
 when `post` starts, so staggered adoption is out of scope.
 """
 
-import operator
 from typing import Literal
 
 import numpy as np
@@ -20,15 +19,9 @@ from statsmodels.regression.linear_model import RegressionResultsWrapper
 
 from geoqa.contracts.data import Filter, QuerySpec, TimeWindow
 from geoqa.contracts.experiment import Estimate, SpecBase
-from geoqa.experiment.methods import Estimation, Method
+from geoqa.experiment.methods import Estimation, Method, matching
 
 CI_LEVEL = 0.95
-
-_OPS = {
-    "==": operator.eq, "!=": operator.ne,
-    "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge,
-    "in": lambda s, v: s.isin(v), "not_in": lambda s, v: ~s.isin(v),
-}
 
 
 class DidSpec(SpecBase):
@@ -98,7 +91,7 @@ def estimate(spec: DidSpec, frames: list[pd.DataFrame]) -> Estimation:
     try:
         is_post = (t >= spec.post.start) & (t < spec.post.end)
         is_pre = (t >= spec.pre.start) & (t < spec.pre.end)
-        hit = np.logical_and.reduce([_OPS[f.op](frame[f.field], f.value) for f in spec.treated])
+        hit = matching(frame, spec.treated)
     except TypeError as e:  # a spec value of another type than its field is a bad request
         raise ValueError(f"a window or treated filter does not match its field's type: {e}") from e
     rows = (is_pre | is_post) & frame[model_fields].notna().all(axis=1)

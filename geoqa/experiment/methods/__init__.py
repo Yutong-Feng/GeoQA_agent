@@ -6,13 +6,29 @@ belong to `geoqa/experiment/agent.py:ExperimentRunner`, so a method never sees t
 Data Agent.
 """
 
+import operator
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+import numpy as np
 import pandas as pd
 
-from geoqa.contracts.data import QuerySpec
+from geoqa.contracts.data import Filter, QuerySpec
 from geoqa.contracts.experiment import Estimate, SpecBase
+
+_OPS = {
+    "==": operator.eq, "!=": operator.ne,
+    "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge,
+    "in": lambda s, v: s.isin(v), "not_in": lambda s, v: ~s.isin(v),
+}
+
+
+def matching(frame: pd.DataFrame, filters: list[Filter]) -> np.ndarray:
+    """Whether each row satisfies every filter, as a boolean array. All rows match an empty list."""
+    mask = np.ones(len(frame), dtype=bool)
+    for f in filters:
+        mask &= np.asarray(_OPS[f.op](frame[f.field], f.value), dtype=bool)
+    return mask
 
 
 @dataclass(frozen=True)
@@ -43,6 +59,6 @@ class Method:
 
 
 # Imported after the definitions above because method modules import them from this package.
-from geoqa.experiment.methods import did  # noqa: E402
+from geoqa.experiment.methods import did, spatial  # noqa: E402
 
-METHODS: tuple[Method, ...] = (did.METHOD,)
+METHODS: tuple[Method, ...] = (did.METHOD, *spatial.METHODS)

@@ -12,6 +12,8 @@ from geoqa.experiment.agent import ExperimentRunner
 from geoqa.experiment.methods import METHODS, Estimation, Method
 from tests.fakes import FakeDataAgent
 
+DEFAULT_METHODS = {m.spec.model_fields["method"].default for m in METHODS}
+
 
 class ShiftSpec(SpecBase):
     """Toy method: change in the mean of `field` from window `before` to window `after`."""
@@ -67,7 +69,7 @@ def agent() -> SpyDataAgent:
 
 def test_a_method_registered_in_a_test_is_described_and_runs(agent):
     runner = ExperimentRunner(agent, methods=(*METHODS, SHIFT))
-    assert set(runner.spec_schema()["discriminator"]["mapping"]) == {"did", "shift"}
+    assert set(runner.spec_schema()["discriminator"]["mapping"]) == DEFAULT_METHODS | {"shift"}
     result = runner.run(SHIFT_SPEC)
     assert result.method == "shift"
     assert result.estimates[0].value == pytest.approx(SHIFT_VALUE)
@@ -75,8 +77,9 @@ def test_a_method_registered_in_a_test_is_described_and_runs(agent):
     assert agent.calls == ["query", "query"]
 
 
-def test_the_default_registry_describes_did(agent):
-    assert ExperimentRunner(agent).spec_schema()["properties"]["method"]["const"] == "did"
+def test_the_default_registry_describes_did_and_the_spatial_methods(agent):
+    assert DEFAULT_METHODS == {"did", "nearest_features", "within_radius", "points_in_polygons"}
+    assert set(ExperimentRunner(agent).spec_schema()["discriminator"]["mapping"]) == DEFAULT_METHODS
 
 
 def test_an_unknown_method_is_rejected(agent):

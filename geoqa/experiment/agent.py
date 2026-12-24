@@ -45,6 +45,15 @@ class ExperimentRunner:
             data_refs=[r.ref for r in results],
         )
 
+    def queries(self, spec: Mapping[str, Any]) -> list[QuerySpec]:
+        """The queries `run` would issue for `spec`, without running them.
+
+        Raises:
+            pydantic.ValidationError: `spec` matches no registered method.
+        """
+        parsed = self._adapter.validate_python(spec)
+        return self._methods[type(parsed)].queries(parsed)
+
     def _load(self, spec: SpecBase, queries: list[QuerySpec]) -> list[QueryResult]:
         if not spec.data_refs:
             return [self._data.query(q) for q in queries]

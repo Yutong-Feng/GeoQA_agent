@@ -133,7 +133,7 @@ class EvidenceService(Protocol):
 class Predicate(Contract):
     """A check's test written as data: the value a claim states, the value the validator computed, and how they compare."""
 
-    op: Literal["same", "set", "count", "distance", "stated"]
+    op: Literal["same", "set", "subset", "count", "distance", "stated"]
     stated: str
     computed: str | None = None  # None when the check did not run
     tolerance: str  # the comparison rule in words, such as "within 5% or 25 m, whichever is larger"

@@ -45,7 +45,7 @@ options = { max_tokens = 16000 }
 | `base_url` | Vendor endpoint, omitted for the SDK default |
 | `options` | Keyword arguments passed verbatim to every SDK call, such as `max_tokens`, `reasoning` or vendor fields under `extra_body` |
 
-The `[roles]` table maps a module name to a profile name, and `answering` routes to `claude-flagship`. A role that names an unknown profile, or a misspelled profile key, fails when the file loads.
+The `[roles]` table maps a module name to a profile name, and `answering` and `interpreter` route to `claude-flagship`. A role that names an unknown profile, or a misspelled profile key, fails when the file loads.
 
 There is no shared temperature or effort field. Vendors disagree on which sampling and reasoning parameters a model accepts, and Claude Opus 5.5 and OpenAI reasoning models reject `temperature` outright, so a shared field would break some profiles. Each profile states its parameters in `options`, in its vendor's own terms.
 

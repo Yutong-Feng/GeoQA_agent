@@ -8,14 +8,14 @@ import sys
 import warnings
 
 warnings.filterwarnings("ignore")
-from purposes import CASES, DATA  # noqa: E402
+from purposes import CASES, DATA, RUNNER  # noqa: E402
 
 from geoqa.contracts.review import ReviewRequest  # noqa: E402
 from geoqa.validation.agent import Validator  # noqa: E402
 
 out = []
 for c in CASES:
-    report = Validator(DATA, lambda _, c=c: c.reading).review(
+    report = Validator(DATA, lambda _, c=c: c.reading, experiments=RUNNER).review(
         ReviewRequest(question=c.question, answer=c.answer, evidence=c.evidence))
     out.append({"case_id": c.case_id, "purpose_zh": c.purpose_zh, "source": c.source, "question": c.question,
                 "answer": c.answer.model_dump(mode="json"), "expected_pass": c.expected_pass,

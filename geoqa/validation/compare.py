@@ -9,12 +9,13 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Literal
 
-Op = Literal["same", "set", "count", "distance", "stated"]
+Op = Literal["same", "set", "subset", "count", "distance", "stated"]
 
 # The rule each op applies, as the report states it.
 TOLERANCE: dict[Op, str] = {
     "same": "the same name or code, ignoring case, spaces and punctuation",
     "set": "the same set of names or codes, in any order",
+    "subset": "every computed name or code is among the stated ones, and at least one is computed",
     "count": "exactly equal",
     "distance": "within 5% or 25 m, whichever is larger",
     "stated": "equal to the precision the value is stated with",
@@ -38,6 +39,9 @@ def holds(op: Op, stated: Any, computed: Any) -> bool:
         return norm(stated) == norm(computed)
     if op == "set":
         return {norm(v) for v in stated} == {norm(v) for v in computed}
+    if op == "subset":
+        # An empty computed set would hold vacuously, which would pass a check that read nothing.
+        return bool(computed) and {norm(v) for v in computed} <= {norm(v) for v in stated}
     if op == "count":
         return int(stated) == int(computed)
     if op == "distance":
@@ -66,8 +70,12 @@ class Comparison:
         op: The rule, see `TOLERANCE`.
         stated: The value the claim states, in the unit `compute` returns (metres for `distance`).
         compute: Maps the obtained evidence, keyed like the check's inputs, to the value to compare with.
+            It raises `Unavailable` when the evidence lacks what it reads, and `Uncheckable`
+            when its formula has no value on the evidence, both from `geoqa.validation.agent`.
+        formula: `compute` written out, which identifies it in a check's key, since a function cannot be hashed.
     """
 
     op: Op
     stated: Any
     compute: Callable[[dict], Any]
+    formula: str = ""

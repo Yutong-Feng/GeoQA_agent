@@ -14,7 +14,7 @@ The framework follows Scheider and Verstegen, "What Is a Spatio-Temporal Model G
 | Validation graph | `geoqa/validation/graph.py` | nodes, three-valued composition, gating by requirements, roles, cycle detection |
 | Agent | `geoqa/validation/agent.py` | `Check`, `Interpretation`, `Validator`: route rules, building and evaluating the graph, obtaining evidence, reuse across rounds |
 | Comparison and scoring | `geoqa/validation/compare.py`, `geoqa/validation/scoring.py` | tolerance rules for stated against computed values, and metrics of the validator against external labels |
-| Interpreters | passed to `Validator`, such as those in `experiments/` | the reading of a question and its claims into checks and nodes |
+| Interpreters | passed to `Validator`: the model-backed `geoqa/validation/interpreter.py:ModelInterpreter` ([interpreter.md](interpreter.md)), or the hand-written readings in `experiments/` | the reading of a question and its claims into checks and nodes |
 | Evidence | `geoqa/contracts/data.py:DataAgent`, `EvidenceService`, both passed in | any Data Agent, such as `geoqa/data_agent/service.py:SingaporeDataAgent` or an in-memory one |
 
 An interpreter backed by a model opens its session through `geoqa/llm/config.py:SessionFactory`, so the agent itself imports no vendor SDK.
@@ -95,7 +95,7 @@ A `geoqa/validation/agent.py:Check` is one atomic test that a claim implies, or 
 | Field | Meaning |
 |---|---|
 | `level`, `route` | Where the test sits in the framework. Only knowledge checks take a route |
-| `inputs` | Name → a cited step id, which the validator replays, or a `QuerySpec`, which it runs itself |
+| `inputs` | Name → a cited step id, which the validator replays, or a `QuerySpec` or `OwnExperiment`, which it runs itself |
 | `test` | Maps the obtained evidence, keyed like `inputs`, to whether the claim holds |
 | `comparison` | In place of `test`, a `geoqa/validation/compare.py:Comparison` of the stated value with one computed from the evidence |
 | `category`, `detail` | The `Issue` reported when the test is FALSE, with the check's level and route |
@@ -108,11 +108,14 @@ A comparison writes the test as data, so the report's `GraphNode.predicate` show
 |---|---|
 | `same` | Both name the same record or code, ignoring case, spaces and punctuation |
 | `set` | Both list the same records or codes, in any order |
+| `subset` | Every computed record or code is among the stated ones, and at least one is computed |
 | `count` | The counts are equal |
 | `distance` | The distances differ by at most 5% or 25 m, whichever is larger, which absorbs projection and point placement |
 | `stated` | A value read or summed from data fields matches to the precision it is stated with |
 
-A step's `DataRef` is replayed through `fetch` rather than trusted, so a claim is checked against what the Data Agent returns now for the same reference. An `ExperimentResult` is taken as recorded. A check with no inputs tests the reading itself, as information checks usually do.
+A step's `DataRef` is replayed through `fetch` rather than trusted, so a claim is checked against what the Data Agent returns now for the same reference. An `ExperimentResult` is rerun from its recorded spec by the `ExperimentAgent` passed to `Validator`, and without one every check on it is UNKNOWN. A check with no inputs tests the reading itself, as information checks usually do.
+
+A comparison's compute function raises `Unavailable` when the replayed evidence lacks what it reads, which counts as missing evidence, and `Uncheckable` when it has no value on the evidence, which leaves the check UNKNOWN with an issue that has no level.
 
 ## Verdicts
 
@@ -131,7 +134,7 @@ How a Data Agent failure is classified decides whether review can continue.
 | Outcome | Classified as | Effect |
 |---|---|---|
 | The query runs and returns no rows | data | The test sees an empty frame and decides |
-| The Data Agent raises `KeyError` or `ValueError`, or a step is not cited | missing evidence | The check is UNKNOWN, with one data-level `Issue` and one `EvidenceRequest` per claim and gap |
+| The Data Agent or Experiment Agent raises `KeyError` or `ValueError`, a step is not cited, or a comparison finds no row it reads | missing evidence | The check is UNKNOWN, with one data-level `Issue` and one `EvidenceRequest` per claim and gap |
 | Any other exception | infrastructure failure | Propagates out of `review` |
 
 ## Asking for evidence
@@ -152,7 +155,7 @@ The service is a protocol, so the Data Agent that owns the data lake implements 
 
 ## Re-checking a revision
 
-A check's verdict depends on what it tests, on the claim it tests and on its inputs, and `GraphNode.key` is a digest of those, a comparison entering by its rule and stated value. A cited step enters by its recorded output, since a `DataRef` reproduces its data exactly. On a revision round the validator reads the previous report from `ReviewRequest.history`, and a check whose key matches a TRUE or FALSE check there keeps that verdict, with `reused` set, without obtaining any evidence. A reworded claim or a new citation changes the key, so exactly the checks a revision touches run again, and the graph above them is re-evaluated as usual. An UNKNOWN check always runs again, since its evidence may now exist.
+A check's verdict depends on what it tests, on the claim it tests and on its inputs, and `GraphNode.key` is a digest of those, a comparison entering by its rule, stated value and formula. A cited step enters by its recorded output, since a `DataRef` reproduces its data exactly. On a revision round the validator reads the previous report from `ReviewRequest.history`, and a check whose key matches a TRUE or FALSE check there keeps that verdict, with `reused` set, without obtaining any evidence. A reworded claim or a new citation changes the key, so exactly the checks a revision touches run again, and the graph above them is re-evaluated as usual. An UNKNOWN check always runs again, since its evidence may now exist.
 
 ## The revision loop
 
@@ -202,15 +205,16 @@ The labels decide the score, so they must not come from the validator or from wh
 
 `tests/validation/scripted.py` holds a scripted interpreter for the kindergarten case in `tests/fixtures/kindergarten_review_cases.json`, whose question is the SQL itself and so asks for labelled chunks. Calling the chunk counts kindergartens fails at the information level, since the question asks for chunks, and on the inference route, since the query counts chunks. `tests/validation/test_scoring.py` checks the metrics against a hand count. `tests/validation/test_compare.py` covers each comparison rule and what a comparison shows and reuses in the report. `tests/validation/test_evidence.py` covers the three replies of the evidence service, the request budget and the reuse of unchanged verdicts. `tests/validation/test_agent.py` covers both review cases, a revision that passes in the second round, unreplayable evidence that escalates and the route rules.
 
+`tests/validation/test_criteria.py` compares each operation of the criteria language with a naive computation. `tests/validation/test_reading.py` assembles readings over the small national tables of `tests/validation/national.py` and covers a measure at purchasing power parity refuted at the information level, two valid population methods that both pass, a fit outside the fixed years, a value the cited steps lack, a unit the question does not ask for, an unanswered part, a claim that could not be read, and the static problems of both readings. `tests/validation/test_spatial_reading.py` covers criteria over experiment steps, the wrong layer, anchor and parameter, and a removal checked by an experiment of the validator's own. `tests/validation/test_interpreter.py` drives `ModelInterpreter` with scripted sessions, `tests/validation/test_rerun.py` covers rerunning experiments, and `tests/validation/test_national_snapshots.py` runs the teaser question on the real snapshots when they are downloaded. `tests/validation/test_live.py` runs the interpreter on real models and is deselected by default.
+
 `tests/validation/sites.py` runs the same mechanism on the data.gov.sg kindergarten listings in `tests/fixtures/kindergartens.geojson`, inside the URA Master Plan 2019 planning areas in `tests/fixtures/planning_areas.geojson`. The question asks for kindergartens, and the interpreter takes a site, one postal code, as their indicator. Jurong West has 29 listings at 25 sites. `tests/validation/test_sites.py` covers a claim of 29 kindergartens that the target route refutes and a revision citing a new site-level step fixes, a count of 8 in Jurong East that is right only because it has as many sites as listings, and a true count of listings that does not answer the question.
 
 ## Known limitations
 
-- The only interpreters are scripted, so review covers only questions and claims their tables of readings know.
-- Experiment results are not re-run.
+- The model-backed interpreter has its own limitations, listed in [interpreter.md](interpreter.md#known-limitations).
 - Sites are counted by postal code, which merges two kindergartens at one address and splits none.
 - A check's test, and the compute function of a comparison, are Python callables, so they cannot cross a process boundary. A comparison logs its rule and both values, a free-form test only its verdict and `observed` text.
-- The reuse key hashes a check's id, `detail`, inputs and comparison rule and stated value, but not its test or compute function, so an interpreter that keeps all of those and changes the function reuses a stale verdict.
+- The reuse key hashes a check's id, `detail`, inputs and comparison rule, stated value and formula, but not a test function or a compute function without a formula, so an interpreter that keeps all of those and changes such a function reuses a stale verdict.
 - The repository has no `EvidenceService` beyond the protocol and the test double in `tests/validation/test_evidence.py`.
 - The stall rule compares issues as written, so a validator that rewords the same issue keeps the loop going until `max_rounds`.
 - Issues list root causes only. A BLOCKED claim appears in the graph and as an UNKNOWN verdict, and a failed diagnostic only in the graph, not as issues of their own.

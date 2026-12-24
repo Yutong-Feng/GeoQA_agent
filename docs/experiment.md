@@ -1,6 +1,6 @@
 # Experiment Agent
 
-The Experiment Agent runs statistical experiments on data it fetches from the Data Agent. It uses no language model and no unseeded randomness, so replaying a spec on the same data reproduces its result, which the architecture requires of every stateless agent.
+The Experiment Agent runs statistical and spatial experiments on data it fetches from the Data Agent. It uses no language model and no unseeded randomness, so replaying a spec on the same data reproduces its result, which the architecture requires of every stateless agent.
 
 ## Data flow
 
@@ -14,8 +14,10 @@ spec JSON → `spec_adapter` over the registered specs → `Method.queries` → 
 
 To add a method
 
-1. Write `geoqa/experiment/methods/<name>.py` with a spec class whose `method` field is `Literal["<name>"]`, its `queries` and `estimate`, and `METHOD = Method(...)`.
-2. Add `<name>.METHOD` to `METHODS`.
+1. Write `geoqa/experiment/methods/<name>.py` with a spec class whose `method` field is `Literal["<name>"]`, its `queries` and `estimate`, and `METHOD = Method(...)`, or `METHODS` for several.
+2. Add them to `METHODS`.
+
+`ExperimentRunner.queries(spec)` returns the queries `run` would issue without running them, which the Validate Agent's interpreter uses to check a spec before a review runs it.
 
 The spec then appears in `spec_schema()` and `run` accepts it, with no change to the contracts, the runner or any caller. A method must follow three rules.
 
@@ -34,6 +36,18 @@ A spec with `data_refs` analyses those snapshots instead of fresh query results.
 | `pydantic.ValidationError` | The spec names no registered method or breaks a rule of its spec class |
 | `ValueError` | `data_refs` do not line up with the queries, the Data Agent rejects a query, or the data cannot support the spec |
 | `KeyError` | The Data Agent does not know a dataset |
+
+## Spatial methods
+
+`geoqa/experiment/methods/spatial.py` measures straight-line metres between representative points in SVY21 (EPSG:3414), so a polygon or line is measured at a point inside it. A layer is a vector dataset, the `label` field that names its features and optional filters. Each method returns its result as estimates named by the label of the measured layer, in its ranking order.
+
+| Method | Spec | Estimates |
+|---|---|---|
+| `nearest_features` | `anchor` (one feature), `target`, `k`, `exclude` (filters, all of which a removed target feature matches) | the `k` nearest target features, value the distance in metres |
+| `within_radius` | `anchor`, `target`, `radius_m`, `exclude` | every target feature within the radius, nearest first, and `count` in the diagnostics |
+| `points_in_polygons` | `points`, `polygons` | each polygon label with the number of points inside, most first. Parts sharing a label count as one polygon |
+
+`experiments/real/check_spatial.py` compares the methods with the new200 benchmark's reference results, which measure haversine distance between points. Distances agree well within the benchmark's tolerance of 5% or 25 m. Two near-ties, where the two conventions differ by under a metre, rank or count one feature differently.
 
 ## Difference in differences
 

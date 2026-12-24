@@ -9,3 +9,9 @@ max_turns_per_round = 20
 preview_rows = 20
 # Directory for task context JSON files, relative to the working directory.
 runs_dir = "runs"
+# Interpreter of the Validate Agent. Model calls and submissions allowed per reading, the deepest
+# nesting of asks and claim trees (leaves included), and rows of each cited step shown to the model.
+interpreter_max_turns = 12
+interpreter_max_attempts = 3
+interpreter_max_depth = 3
+interpreter_preview_rows = 40

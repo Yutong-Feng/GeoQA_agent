@@ -4,6 +4,7 @@
 
 [roles]
 answering = "claude-flagship"
+interpreter = "claude-flagship"
 
 # Anthropic, official SDK, Messages API.
 [profiles.claude-flagship]
