@@ -103,7 +103,7 @@ def _merge_compact_repair(base: dict[str, Any], repair: dict[str, Any], allowed_
 
 
 def _reader_input_upper_bound(text: str) -> int:
-    """Conservative token estimate for LongCat preflight without clipping prompts.
+    """Conservative token estimate for reader-model preflight without clipping prompts.
 
     UTF-8 byte length is a very loose token bound for English/schema-heavy prompts
     and caused false budget stops after only ~20k provider tokens. This estimator
@@ -198,7 +198,7 @@ class ReviewPayload(BaseModel):
 
 
 class AutoReviewPayload(BaseModel):
-    """Input for a reference-blind LongCat reader followed by the shared Validate Agent."""
+    """Input for a reference-blind gpt-6-luna reader followed by the shared Validate Agent."""
 
     model_config = ConfigDict(extra="forbid")
     run_id: str | None = None
@@ -1263,7 +1263,7 @@ def _run_review(
         saved = {"request": payload.model_dump(mode="json"), "response": response,
                  "created_at": datetime.now(timezone.utc).isoformat(), "status": "completed"}
         if reader_usage is not None:
-            saved["reader"] = {"model": "LongCat-2.5", "usage": reader_usage,
+            saved["reader"] = {"model": "gpt-6-luna", "usage": reader_usage,
                                 "reference_blind": True}
             if reader_trace is not None:
                 saved["reader"].update(reader_trace)
@@ -1275,7 +1275,7 @@ def _run_review(
         saved = {"request": payload.model_dump(mode="json"), "created_at": datetime.now(timezone.utc).isoformat(),
                  "status": "failed", "error": {"type": type(exc).__name__, "message": str(exc)}}
         if reader_usage is not None:
-            saved["reader"] = {"model": "LongCat-2.5", "usage": reader_usage,
+            saved["reader"] = {"model": "gpt-6-luna", "usage": reader_usage,
                                 "reference_blind": True}
             if reader_trace is not None:
                 saved["reader"].update(reader_trace)
@@ -1335,7 +1335,7 @@ def review_auto(payload: AutoReviewPayload):
     """Generate a reading from question + method answer + source schemas, then run Validate.
 
     The benchmark reference, rubric, exploration chain and any gold fields are never accepted
-    by this request model. Source contents are not sent to LongCat; only schemas are.
+    by this request model. Source contents are not sent to the reader model; only schemas are.
     """
     requested = {Path(name).name for name in payload.source_files}
     sources_by_name: dict[str, list[str]] = {}
@@ -1628,7 +1628,7 @@ with no prose, markdown, code, SQL, or fabricated computed values."""
                             reading_object = generated_object
                     # An abstention is represented by compute.op="unavailable";
                     # the comparison operator still needs to be one of the
-                    # ordinary comparison types. If LongCat incorrectly puts
+                    # ordinary comparison types. If the reader model incorrectly puts
                     # "unavailable" in comparison.op, normalize it to a
                     # `stated` comparison. `_compute` returns Unavailable before
                     # comparison, so this remains UNKNOWN and can never pass.
@@ -1897,7 +1897,7 @@ with no prose, markdown, code, SQL, or fabricated computed values."""
                             reading_normalizations.append({"kind": "comparison_operator_alias",
                                 "check_id": check.get("check_id"), "original_op": old_op,
                                 "normalized_op": "stated"})
-                    # LongCat occasionally appends non-semantic correction markers to
+                    # the reader model occasionally appends non-semantic correction markers to
                     # a check. Strip only these known metadata fields; contract
                     # validation still checks claim coverage and every actual evidence
                     # computation below. Record each removal in the run trace.
@@ -1927,15 +1927,15 @@ with no prose, markdown, code, SQL, or fabricated computed values."""
                                 "budget_limit_tokens": None,
                                 "combined_tokens": payload.prior_longcat_tokens + reader_budget_used}
                 reader_trace = {
-                    "config": {"provider": "openai_compat", "base_url": "https://api.longcat.chat/openai/v1",
-                               "model": "LongCat-2.5", "thinking": "disabled", "json_mode": True},
+                    "config": {"provider": "openai_compat", "base_url": "http://127.0.0.1:18112/openai/v1",
+                               "model": "gpt-6-luna", "thinking": "disabled", "json_mode": True},
                     "source_schemas": schemas,
                     "schema_compaction": schema_compaction,
                     "attempts": [{"stop": item.stop, "input_tokens": item.input_tokens,
                                   "provider_input_tokens": int(item.input_tokens or 0),
                                   "cached_input_tokens_excluded": int(getattr(item, "cached_input_tokens", 0) or 0),
                                   "output_tokens": item.output_tokens, "text": item.text} for item in replies],
-                    "reading_source": "saved_reference_blind_reader_output" if payload.reading_override is not None else "longcat_reader",
+                    "reading_source": "saved_reference_blind_reader_output" if payload.reading_override is not None else "gpt_6_luna_reader",
                     "normalizations": reading_normalizations,
                     "reading": compact_reading.model_dump(mode="json"),
                     "budget": {"scope": "validation_review_only",
@@ -2044,7 +2044,7 @@ with no prose, markdown, code, SQL, or fabricated computed values."""
                  "created_at": datetime.now(timezone.utc).isoformat(),
                  "status": "completed_reader_contract_failure"}
         saved["reader"] = {
-            "model": "LongCat-2.5", "reference_blind": True,
+            "model": "gpt-6-luna", "reference_blind": True,
             "usage": {"input_tokens": sum(int(item.input_tokens or 0) for item in attempt_replies),
                       "cached_input_tokens_excluded": sum(int(getattr(item, "cached_input_tokens", 0) or 0) for item in attempt_replies),
                       "output_tokens": sum(int(item.output_tokens or 0) for item in attempt_replies),
@@ -2068,7 +2068,7 @@ with no prose, markdown, code, SQL, or fabricated computed values."""
                  "status": "reader_failed", "error": {"type": type(exc).__name__, "message": str(exc)}}
         if reply is not None or reader_budget_events:
             attempt_replies = replies or ([reply] if reply is not None else [])
-            saved["reader"] = {"model": "LongCat-2.5",
+            saved["reader"] = {"model": "gpt-6-luna",
                                 "usage": {"input_tokens": sum(item.input_tokens for item in attempt_replies),
                                           "cached_input_tokens_excluded": sum(int(getattr(item, "cached_input_tokens", 0) or 0) for item in attempt_replies),
                                           "billable_input_tokens": sum(max(0, int(item.input_tokens or 0) - int(getattr(item, "cached_input_tokens", 0) or 0)) for item in attempt_replies),
