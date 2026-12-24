@@ -19680,6 +19680,704 @@
    }
   },
   {
+   "case_id": "proj-carpark-ref",
+   "purpose_zh": "情景投影",
+   "source": "reference v2 267_q015",
+   "question": "A district event is considering a contingency plan for the temporary closure of the listed URA car park with the largest capacity. Identify that car park, then estimate whether nearby listed car parks could absorb its spaces within 1 kilometre and 2 kilometres. Show the alternative-lot count and total capacity at each radius, and recommend whether the event can rely on local substitution or needs a wider transport plan.",
+   "answer": {
+    "text": "The largest listed car park in the source is **PP_CODE E0027**, with **549 car spaces**. Excluding E0027, the 1-km area contains **7** alternative lots with **548** spaces in total—one space short of the closed lot’s listed capacity. Within 2 km, there are **9** alternatives with **570** spaces, a nominal surplus of **21**. The 1-km set therefore does not fully replace the listed capacity; the 2-km set does on paper. The event should not rely on the 2-km total alone: confirm that spaces are public, available at event time, compatible with vehicle types, and not already occupied, and prepare a wider arrival plan using public transport and drop-off management.",
+    "claims": [
+     {
+      "claim_id": "c1",
+      "statement": "The largest listed car park is PP_CODE E0027 with 549 car spaces.",
+      "evidence": []
+     },
+     {
+      "claim_id": "c2",
+      "statement": "Excluding it, 7 car parks within 1 km list 548 spaces.",
+      "evidence": []
+     },
+     {
+      "claim_id": "c3",
+      "statement": "Within 2 km, 9 car parks list 570 spaces.",
+      "evidence": []
+     },
+     {
+      "claim_id": "c4",
+      "statement": "The 1 km set is one space short of the closed car park's listed capacity and the 2 km set exceeds it by 21 on paper.",
+      "evidence": []
+     }
+    ]
+   },
+   "expected_pass": true,
+   "expected_basis": "This is the benchmark's reference answer, scored against a recomputation.",
+   "plot": null,
+   "report": {
+    "passed": true,
+    "score": null,
+    "issues": [],
+    "question": {
+     "purpose": "projection",
+     "measure": "car spaces that nearby listed car parks can take over",
+     "controls": [
+      "the listed URA car park with the most car spaces"
+     ],
+     "extent": "1 km and 2 km straight-line radius",
+     "time": "the event day",
+     "conditions": [
+      {
+       "statement": "the largest listed car park is closed",
+       "status": "projected"
+      }
+     ]
+    },
+    "verdicts": [
+     {
+      "claim_id": "c1",
+      "verdict": "TRUE"
+     },
+     {
+      "claim_id": "c2",
+      "verdict": "TRUE"
+     },
+     {
+      "claim_id": "c3",
+      "verdict": "TRUE"
+     },
+     {
+      "claim_id": "c4",
+      "verdict": "TRUE"
+     }
+    ],
+    "requests": [],
+    "graph": [
+     {
+      "node_id": "answer",
+      "kind": "answer",
+      "statement": "the answer is valid for the question",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": null,
+      "combine": "all",
+      "children": [
+       "c1",
+       "c2",
+       "c3",
+       "proxy",
+       "c4"
+      ],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "readable",
+      "kind": "obligation",
+      "statement": "the closed car park is one readable record",
+      "status": "TRUE",
+      "level": "data",
+      "route": null,
+      "claim_id": null,
+      "combine": "all",
+      "children": [
+       "k_found"
+      ],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c1",
+      "kind": "claim",
+      "statement": "largest car park",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c1",
+      "combine": "all",
+      "children": [
+       "k_largest"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c2",
+      "kind": "claim",
+      "statement": "substitutes within 1 km",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c2",
+      "combine": "all",
+      "children": [
+       "k_1km"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c3",
+      "kind": "claim",
+      "statement": "substitutes within 2 km",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c3",
+      "combine": "all",
+      "children": [
+       "k_2km"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "proxy",
+      "kind": "obligation",
+      "statement": "the answer stays within what listed capacity measures",
+      "status": "TRUE",
+      "level": "information",
+      "route": null,
+      "claim_id": null,
+      "combine": "all",
+      "children": [
+       "k_proxy"
+      ],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c4",
+      "kind": "claim",
+      "statement": "listed capacity nearby against the closed car park's",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c4",
+      "combine": "all",
+      "children": [
+       "k_margin"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_found",
+      "kind": "check",
+      "statement": "No single car park has the most car spaces, so the closed one cannot be read.",
+      "status": "TRUE",
+      "level": "data",
+      "route": null,
+      "claim_id": null,
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "E0027 · 549 spaces",
+      "key": "d04ea786a5da443b",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_largest",
+      "kind": "check",
+      "statement": "The largest listed car park is not E0027 with 549 car spaces.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c1",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "E0027 · 549 spaces",
+      "key": "9197bb96f24aaa55",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_1km",
+      "kind": "check",
+      "statement": "Recounting within 1 km does not give 7 car parks with 548 spaces.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c2",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "7 car parks · 548 spaces",
+      "key": "a74e47a23582547f",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_2km",
+      "kind": "check",
+      "statement": "Recounting within 2 km does not give 9 car parks with 570 spaces.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c3",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "9 car parks · 570 spaces",
+      "key": "8e10a83cfbd8abb2",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_margin",
+      "kind": "check",
+      "statement": "The 2 km total does not exceed the closed car park's listed capacity, or the 1 km total is not below it.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c4",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "1 km -1 · 2 km +21 spaces",
+      "key": "6224c3152f06f273",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_proxy",
+      "kind": "check",
+      "statement": "The answer reads listed capacity as spaces free on the event day, which the listing does not record.",
+      "status": "TRUE",
+      "level": "information",
+      "route": null,
+      "claim_id": null,
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": "f62193b2b68de071",
+      "reused": false,
+      "predicate": null
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "proj-carpark-absorb",
+   "purpose_zh": "情景投影",
+   "source": "scripted",
+   "question": "A district event is considering a contingency plan for the temporary closure of the listed URA car park with the largest capacity. Identify that car park, then estimate whether nearby listed car parks could absorb its spaces within 1 kilometre and 2 kilometres. Show the alternative-lot count and total capacity at each radius, and recommend whether the event can rely on local substitution or needs a wider transport plan.",
+   "answer": {
+    "text": "The largest listed car park is E0027 with 549 car spaces. Excluding it, 7 car parks within 1 km list 548 spaces and 9 within 2 km list 570, more than the 549 lost. Nearby car parks can therefore absorb the displaced vehicles, and the event needs no wider transport plan.",
+    "claims": [
+     {
+      "claim_id": "c1",
+      "statement": "The largest listed car park is PP_CODE E0027 with 549 car spaces.",
+      "evidence": []
+     },
+     {
+      "claim_id": "c2",
+      "statement": "Excluding it, 7 car parks within 1 km list 548 spaces.",
+      "evidence": []
+     },
+     {
+      "claim_id": "c3",
+      "statement": "Within 2 km, 9 car parks list 570 spaces.",
+      "evidence": []
+     },
+     {
+      "claim_id": "c4",
+      "statement": "Car parks within 2 km can absorb the vehicles the closure displaces, so no wider transport plan is needed.",
+      "evidence": []
+     }
+    ]
+   },
+   "expected_pass": false,
+   "expected_basis": "Written with the reference's counts, then read as spaces free on the day, which the reference rules out.",
+   "plot": null,
+   "report": {
+    "passed": false,
+    "score": null,
+    "issues": [
+     {
+      "claim_id": null,
+      "category": "reasoning",
+      "detail": "The answer reads listed capacity as spaces free on the event day, which the listing does not record.",
+      "level": "information",
+      "route": null
+     }
+    ],
+    "question": {
+     "purpose": "projection",
+     "measure": "car spaces that nearby listed car parks can take over",
+     "controls": [
+      "the listed URA car park with the most car spaces"
+     ],
+     "extent": "1 km and 2 km straight-line radius",
+     "time": "the event day",
+     "conditions": [
+      {
+       "statement": "the largest listed car park is closed",
+       "status": "projected"
+      }
+     ]
+    },
+    "verdicts": [
+     {
+      "claim_id": "c1",
+      "verdict": "TRUE"
+     },
+     {
+      "claim_id": "c2",
+      "verdict": "TRUE"
+     },
+     {
+      "claim_id": "c3",
+      "verdict": "TRUE"
+     },
+     {
+      "claim_id": "c4",
+      "verdict": "TRUE"
+     }
+    ],
+    "requests": [],
+    "graph": [
+     {
+      "node_id": "answer",
+      "kind": "answer",
+      "statement": "the answer is valid for the question",
+      "status": "FALSE",
+      "level": null,
+      "route": null,
+      "claim_id": null,
+      "combine": "all",
+      "children": [
+       "c1",
+       "c2",
+       "c3",
+       "proxy",
+       "c4"
+      ],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "readable",
+      "kind": "obligation",
+      "statement": "the closed car park is one readable record",
+      "status": "TRUE",
+      "level": "data",
+      "route": null,
+      "claim_id": null,
+      "combine": "all",
+      "children": [
+       "k_found"
+      ],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c1",
+      "kind": "claim",
+      "statement": "largest car park",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c1",
+      "combine": "all",
+      "children": [
+       "k_largest"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c2",
+      "kind": "claim",
+      "statement": "substitutes within 1 km",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c2",
+      "combine": "all",
+      "children": [
+       "k_1km"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c3",
+      "kind": "claim",
+      "statement": "substitutes within 2 km",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c3",
+      "combine": "all",
+      "children": [
+       "k_2km"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "proxy",
+      "kind": "obligation",
+      "statement": "the answer stays within what listed capacity measures",
+      "status": "FALSE",
+      "level": "information",
+      "route": null,
+      "claim_id": null,
+      "combine": "all",
+      "children": [
+       "k_proxy"
+      ],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "c4",
+      "kind": "claim",
+      "statement": "listed capacity nearby against the closed car park's",
+      "status": "TRUE",
+      "level": null,
+      "route": null,
+      "claim_id": "c4",
+      "combine": "all",
+      "children": [
+       "k_margin"
+      ],
+      "requires": [
+       "readable"
+      ],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": null,
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_found",
+      "kind": "check",
+      "statement": "No single car park has the most car spaces, so the closed one cannot be read.",
+      "status": "TRUE",
+      "level": "data",
+      "route": null,
+      "claim_id": null,
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "E0027 · 549 spaces",
+      "key": "d04ea786a5da443b",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_largest",
+      "kind": "check",
+      "statement": "The largest listed car park is not E0027 with 549 car spaces.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c1",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "E0027 · 549 spaces",
+      "key": "9197bb96f24aaa55",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_1km",
+      "kind": "check",
+      "statement": "Recounting within 1 km does not give 7 car parks with 548 spaces.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c2",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "7 car parks · 548 spaces",
+      "key": "a74e47a23582547f",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_2km",
+      "kind": "check",
+      "statement": "Recounting within 2 km does not give 9 car parks with 570 spaces.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c3",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "9 car parks · 570 spaces",
+      "key": "8e10a83cfbd8abb2",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_margin",
+      "kind": "check",
+      "statement": "The 2 km total does not exceed the closed car park's listed capacity, or the 1 km total is not below it.",
+      "status": "TRUE",
+      "level": "knowledge",
+      "route": "inference",
+      "claim_id": "c4",
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [
+       "capacity_of_ura_parking_places_geojson"
+      ],
+      "observed": "1 km -1 · 2 km +21 spaces",
+      "key": "367051b691e0eeed",
+      "reused": false,
+      "predicate": null
+     },
+     {
+      "node_id": "k_proxy",
+      "kind": "check",
+      "statement": "The answer reads listed capacity as spaces free on the event day, which the listing does not record.",
+      "status": "FALSE",
+      "level": "information",
+      "route": null,
+      "claim_id": null,
+      "combine": null,
+      "children": [],
+      "requires": [],
+      "role": "required",
+      "inputs": [],
+      "observed": null,
+      "key": "f62193b2b68de071",
+      "reused": false,
+      "predicate": null
+     }
+    ]
+   }
+  },
+  {
    "case_id": "pred-real",
    "purpose_zh": "预测",
    "source": "real SGGEO-176",
@@ -20770,8 +21468,8 @@
     "target": 2027,
     "forecast": 6041874.500000477,
     "band": [
-     4504795.57687679,
-     8625323.441244384
+     4504795.576876967,
+     8625323.441244245
     ],
     "pre_shock": 2019,
     "recovered": 0.4454300630743427,
@@ -20819,10 +21517,10 @@
       "naive": -0.0997
      }
     ],
-    "p10": -0.299519079932751,
-    "p90": 0.34120947263701507,
-    "spread": 0.6407285525697661,
-    "mae_linear": 0.23321623507571643,
+    "p10": -0.29951907993273963,
+    "p90": 0.34120947263696205,
+    "spread": 0.6407285525697017,
+    "mae_linear": 0.23321623507571948,
     "mae_naive": 0.1809290554449905
    },
    "report": {
@@ -21129,8 +21827,8 @@
     "target": 2027,
     "forecast": 6041874.500000477,
     "band": [
-     4504795.57687679,
-     8625323.441244384
+     4504795.576876967,
+     8625323.441244245
     ],
     "pre_shock": 2019,
     "recovered": 0.4454300630743427,
@@ -21178,10 +21876,10 @@
       "naive": -0.0997
      }
     ],
-    "p10": -0.299519079932751,
-    "p90": 0.34120947263701507,
-    "spread": 0.6407285525697661,
-    "mae_linear": 0.23321623507571643,
+    "p10": -0.29951907993273963,
+    "p90": 0.34120947263696205,
+    "spread": 0.6407285525697017,
+    "mae_linear": 0.23321623507571948,
     "mae_naive": 0.1809290554449905
    },
    "report": {
@@ -21531,8 +22229,8 @@
     "target": 2027,
     "forecast": 1678238.0000000596,
     "band": [
-     1436524.0123840568,
-     1912474.529671796
+     1436524.01238413,
+     1912474.529671792
     ],
     "pre_shock": 2019,
     "recovered": 0.9550952437929097,
@@ -21580,10 +22278,10 @@
       "naive": -0.0642
      }
     ],
-    "p10": -0.12247824796492017,
-    "p90": 0.16826310283171256,
-    "spread": 0.2907413507966327,
-    "mae_linear": 0.10582684169894477,
+    "p10": -0.12247824796491831,
+    "p90": 0.16826310283165305,
+    "spread": 0.2907413507965714,
+    "mae_linear": 0.10582684169893372,
     "mae_naive": 0.07454232782380252
    },
    "report": {
@@ -25000,7 +25698,7 @@
        "step s1"
       ],
       "observed": "ATT 0.612",
-      "key": "502a25936de93c75",
+      "key": "df4fb6dd707c08f8",
       "reused": false,
       "predicate": null
      },
@@ -25020,7 +25718,7 @@
        "step s1"
       ],
       "observed": null,
-      "key": "959bf1e772d47006",
+      "key": "bccd74059439f938",
       "reused": false,
       "predicate": null
      },
@@ -25040,7 +25738,7 @@
        "step s1"
       ],
       "observed": "pre-trend p = 4.2e-16",
-      "key": "9d138160845139b5",
+      "key": "48d5c5a74ac30a7b",
       "reused": false,
       "predicate": null
      },
@@ -25060,7 +25758,7 @@
        "step s1"
       ],
       "observed": "1 treated unit",
-      "key": "3bb51f85feea9711",
+      "key": "6025b3783ed9bf2e",
       "reused": false,
       "predicate": null
      },
@@ -25098,7 +25796,7 @@
        "step s1"
       ],
       "observed": "52 markets",
-      "key": "3c20c0e49ab0554b",
+      "key": "188313539bec6e26",
       "reused": false,
       "predicate": null
      }
@@ -25338,7 +26036,7 @@
        "step s1"
       ],
       "observed": "ATT 0.612",
-      "key": "502a25936de93c75",
+      "key": "df4fb6dd707c08f8",
       "reused": false,
       "predicate": null
      },
@@ -25358,7 +26056,7 @@
        "step s1"
       ],
       "observed": "ATT 0.612",
-      "key": "9a594954ef45659d",
+      "key": "ca5a58a03254fab3",
       "reused": false,
       "predicate": null
      },
@@ -25396,7 +26094,7 @@
        "step s1"
       ],
       "observed": "pre-trend p = 4.2e-16",
-      "key": "8d24d45a7e804c25",
+      "key": "568402329a56c2c4",
       "reused": false,
       "predicate": null
      },
@@ -25416,7 +26114,7 @@
        "step s2"
       ],
       "observed": "ATT -0.067, p = 0.38",
-      "key": "fa3b002a2beafb79",
+      "key": "5d7f9475d1954778",
       "reused": false,
       "predicate": null
      },
@@ -25436,7 +26134,7 @@
        "step s1"
       ],
       "observed": "52 markets",
-      "key": "3c20c0e49ab0554b",
+      "key": "188313539bec6e26",
       "reused": false,
       "predicate": null
      }
@@ -26009,20 +26707,20 @@
     },
     "covariates": []
    },
-   "att": 0.6124661530210211,
+   "att": 0.6124661530210207,
    "ci": [
-    0.5796350758813482,
-    0.6452972301606941
+    0.5796350758813477,
+    0.6452972301606937
    ],
-   "p": 8.994877618082228e-39,
+   "p": 8.994877618083613e-39,
    "diagnostics": {
     "n_obs": 1196.0,
     "n_units": 52.0,
     "n_treated_units": 1.0,
     "n_pre_periods": 11.0,
     "n_post_periods": 12.0,
-    "pretrend_slope": 0.053277951324878774,
-    "pretrend_p_value": 4.184470381341208e-16
+    "pretrend_slope": 0.05327795132487877,
+    "pretrend_p_value": 4.184470381341142e-16
    },
    "methodology": "Difference in differences on dataset `visitor_arrivals`. The outcome `log_arrivals` is regressed by OLS on a treated-and-after indicator, and fixed effects for each `market` and each `month` period. Treated units are those where `market` == 'China', and all other units are controls. The sample has 1196 rows from 52 units, 1 of them treated, over 11 pre periods in [2023-03-01T00:00:00, 2024-02-01T00:00:00) and 12 post periods in [2024-03-01T00:00:00, 2025-03-01T00:00:00), after dropping rows with missing values. The ATT is the coefficient on the indicator. Standard errors are clustered by `market`, and the 95% CI and p-value use a t distribution with 51 degrees of freedom. The estimate assumes that treated and control outcomes would have followed parallel trends without treatment, and that every treated unit was treated from 2024-03-01T00:00:00 on. The same regression on the pre period with a treated-times-period-index term in place of the indicator gives a differential trend of 0.05328 per period (p = 4.18e-16), so parallel pre-trends are rejected, so the ATT is likely biased at the 5% level."
   },
@@ -26051,20 +26749,20 @@
     },
     "covariates": []
    },
-   "att": -0.06665548826025641,
+   "att": -0.0666554882602565,
    "ci": [
-    -0.21676890160851595,
-    0.08345792508800312
+    -0.2167689016085157,
+    0.0834579250880027
    ],
-   "p": 0.3768819287542961,
+   "p": 0.3768819287542945,
    "diagnostics": {
     "n_obs": 1192.0,
     "n_units": 52.0,
     "n_treated_units": 1.0,
     "n_pre_periods": 11.0,
     "n_post_periods": 12.0,
-    "pretrend_slope": -0.012109322480431235,
-    "pretrend_p_value": 0.027186376972280723
+    "pretrend_slope": -0.012109322480431216,
+    "pretrend_p_value": 0.027186376972281524
    },
    "methodology": "Difference in differences on dataset `visitor_arrivals`. The outcome `log_arrivals` is regressed by OLS on a treated-and-after indicator, and fixed effects for each `market` and each `month` period. Treated units are those where `market` == 'China', and all other units are controls. The sample has 1192 rows from 52 units, 1 of them treated, over 11 pre periods in [2018-03-01T00:00:00, 2019-02-01T00:00:00) and 12 post periods in [2024-03-01T00:00:00, 2025-03-01T00:00:00), after dropping rows with missing values. The ATT is the coefficient on the indicator. Standard errors are clustered by `market`, and the 95% CI and p-value use a t distribution with 51 degrees of freedom. The estimate assumes that treated and control outcomes would have followed parallel trends without treatment, and that every treated unit was treated from 2024-03-01T00:00:00 on. The same regression on the pre period with a treated-times-period-index term in place of the indicator gives a differential trend of -0.01211 per period (p = 0.0272), so parallel pre-trends are rejected, so the ATT is likely biased at the 5% level."
   },

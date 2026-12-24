@@ -19,7 +19,7 @@ The validator's interpreters in `experiments/` are hand-written readings and rul
 | Directory | What it holds | Writes |
 |---|---|---|
 | `experiments/get_data.py` | Downloads the benchmark at a pinned Hugging Face revision into the gitignored `data/` | `data/geoanswer_v2/`, `data/geoanswer_main/` |
-| `experiments/cases/` | 26 hand-built cases across the five purposes, each with an independent expected verdict, including the validator's own experiments | `catalog_results.json`, `cases_results.json` |
+| `experiments/cases/` | 28 hand-built cases across the five purposes, each with an independent expected verdict, including the validator's own experiments | `catalog_results.json`, `cases_results.json` |
 | `experiments/eval/` | Validator evaluation on the current release: question audit (purpose from the benchmark label, else the question form, else `other`) and sampling, frozen readings of a development and a held-out split, rule-based error injection, the error-size curve, and claims of external answers | `eval_dev.json`, `eval_test.json`, `curve_dev.json` |
 | `experiments/eval/run_old.py` | Validator evaluation on the stored QTroute answers to the new200 bank, scored against the bank's reference results | `data/old_eval.json` |
 | `experiments/real/` | The new200 snapshot Data Agent and the interpreter of its five task types | `real_results.json` |
@@ -47,7 +47,7 @@ From `experiments/`, after `pip install -e ".[dev]"` and `pip install scipy hugg
 | Command | Result |
 |---|---|
 | `python get_data.py` | benchmark under `data/` |
-| `cd cases && python run_catalog.py catalog_results.json` | 26 of 26 cases match their expected verdict |
+| `cd cases && python run_catalog.py catalog_results.json` | 28 of 28 cases match their expected verdict |
 | `cd eval && python run_eval.py dev eval_dev.json` | development split metrics per mutation |
 | `cd eval && python run_eval.py test eval_test.json` | held-out split metrics, run once per frozen digest |
 | `cd eval && python curve.py dev curve_dev.json` | catch rate against relative error size |

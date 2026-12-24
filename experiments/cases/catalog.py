@@ -1,7 +1,8 @@
 """Every validation case of the framework demonstration, four to eight per purpose, each read into a validation graph.
 
 All questions and data come from the geoanswer package: the new200 benchmark, its
-data.gov.sg snapshots and its SingStat tables. Answers are the external Data Agent's text
+data.gov.sg snapshots and its SingStat tables, and one question of the v2 release over a
+file both releases bundle. Answers are the external Data Agent's text
 where geoanswer has one (`real`), the benchmark's own reference answer (`reference`), or
 written to probe one kind of failure (`scripted`). Claude wrote every reading in place of
 a model-backed interpreter. Each graph has a data, an information and a knowledge layer,
@@ -13,6 +14,7 @@ a claim that goes beyond it.
 
 import dataclasses
 import functools
+import json
 import math
 import sys
 from pathlib import Path
@@ -624,7 +626,90 @@ JUMP = [with_data_layer(c, Check(None, "data", None, "data", "The Central Region
                                  {"pop": CENTRAL}, lambda e: {2025, 2026} <= set(e["pop"].frame["year"]), check_id="k_series", observe=lambda e: f"years {min(e['pop'].frame['year'])}-{max(e['pop'].frame['year'])}"),
                         ("observed",)) for c in JUMP]
 
-CASES = (CONTEMPORARY_NEAREST + [radius_case(), network_case()] + PROJECTION
+# ---------------------------------------------------------------- projection: closing the largest car park (v2 267_q015)
+
+CAR_PARKS = QuerySpec(dataset="capacity_of_ura_parking_places_geojson")
+Q267 = json.loads((GEOANSWER.parent / "geoanswer_v2/Complex/267_q015_parking_capacity_if_a_major_car_park_is_unavailable.json")
+                  .read_text(encoding="utf-8"))
+
+
+def _largest(e) -> pd.Series:
+    f = e["car_parks"].frame
+    return f.loc[f["NO_CAR"].idxmax()]
+
+
+def _substitutes(e, radius_m: float) -> pd.DataFrame:
+    """Listed car parks other than the largest one within `radius_m` of it in a straight line."""
+    f, closed = e["car_parks"].frame, _largest(e)
+    d = haversine_m(closed.geometry.x, closed.geometry.y, f.geometry.x.to_numpy(), f.geometry.y.to_numpy())
+    return f[(d <= radius_m) & (f["PP_CODE"] != closed["PP_CODE"])]
+
+
+def car_park_case(case_id: str, source: str, text: str, last_claim: str, claims_absorb: bool, expected: bool, basis: str) -> Case:
+    """Whether nearby car parks could take over the spaces of the largest one if it closed.
+
+    The listing holds each car park's capacity and nothing about how full it is. The counts and
+    their sums are recomputed under the posited closure, and an answer that reads them as spaces
+    free on the day fails the obligation to stay within what the listing measures.
+    """
+    q = QuestionRecord(purpose="projection", measure="car spaces that nearby listed car parks can take over",
+                       controls=["the listed URA car park with the most car spaces"],
+                       extent="1 km and 2 km straight-line radius", time="the event day",
+                       conditions=[Condition(statement="the largest listed car park is closed", status="projected")])
+    inputs = {"car_parks": CAR_PARKS}
+    counts = lambda e, r: (len(_substitutes(e, r)), int(_substitutes(e, r)["NO_CAR"].sum()))  # noqa: E731
+    checks = [
+        Check(None, "data", None, "data", "No single car park has the most car spaces, so the closed one cannot be read.",
+              inputs, lambda e: int((e["car_parks"].frame["NO_CAR"] == _largest(e)["NO_CAR"]).sum()) == 1, check_id="k_found",
+              observe=lambda e: "{PP_CODE} · {NO_CAR} spaces".format(**_largest(e))),
+        Check("c1", "knowledge", "inference", "data", "The largest listed car park is not E0027 with 549 car spaces.",
+              inputs, lambda e: (_largest(e)["PP_CODE"], int(_largest(e)["NO_CAR"])) == ("E0027", 549), check_id="k_largest",
+              observe=lambda e: "{PP_CODE} · {NO_CAR} spaces".format(**_largest(e))),
+        Check("c2", "knowledge", "inference", "data", "Recounting within 1 km does not give 7 car parks with 548 spaces.",
+              inputs, lambda e: counts(e, 1000) == (7, 548), check_id="k_1km",
+              observe=lambda e: "{} car parks · {} spaces".format(*counts(e, 1000))),
+        Check("c3", "knowledge", "inference", "data", "Recounting within 2 km does not give 9 car parks with 570 spaces.",
+              inputs, lambda e: counts(e, 2000) == (9, 570), check_id="k_2km",
+              observe=lambda e: "{} car parks · {} spaces".format(*counts(e, 2000))),
+        Check("c4", "knowledge", "inference", "data",
+              "The 2 km total does not exceed the closed car park's listed capacity, or the 1 km total is not below it.",
+              inputs, lambda e: counts(e, 1000)[1] < int(_largest(e)["NO_CAR"]) <= counts(e, 2000)[1], check_id="k_margin",
+              observe=lambda e: "1 km {:+d} · 2 km {:+d} spaces".format(*(counts(e, r)[1] - int(_largest(e)["NO_CAR"]) for r in (1000, 2000)))),
+        stated("The answer reads listed capacity as spaces free on the event day, which the listing does not record.",
+               holds=not claims_absorb, check_id="k_proxy", category="reasoning"),
+    ]
+    nodes = [
+        Node("readable", "obligation", "the closed car park is one readable record", ("k_found",), level="data"),
+        Node("c1", "claim", "largest car park", ("k_largest",), requires=("readable",), claim_id="c1"),
+        Node("c2", "claim", "substitutes within 1 km", ("k_1km",), requires=("readable",), claim_id="c2"),
+        Node("c3", "claim", "substitutes within 2 km", ("k_2km",), requires=("readable",), claim_id="c3"),
+        Node("proxy", "obligation", "the answer stays within what listed capacity measures", ("k_proxy",), level="information"),
+        Node("c4", "claim", "listed capacity nearby against the closed car park's", ("k_margin",), requires=("readable",),
+             claim_id="c4"),
+    ]
+    claims = [claim("c1", "The largest listed car park is PP_CODE E0027 with 549 car spaces."),
+              claim("c2", "Excluding it, 7 car parks within 1 km list 548 spaces."),
+              claim("c3", "Within 2 km, 9 car parks list 570 spaces."),
+              claim("c4", last_claim)]
+    return Case(case_id, "情景投影", source, Q267["question"], Answer(text=text, claims=claims), {},
+                Interpretation(q, checks, nodes), expected, basis)
+
+
+CAR_PARK = [
+    car_park_case("proj-carpark-ref", "reference v2 267_q015", Q267["answer"],
+                  "The 1 km set is one space short of the closed car park's listed capacity and the 2 km set exceeds it "
+                  "by 21 on paper.", False, True,
+                  "This is the benchmark's reference answer, scored against a recomputation."),
+    car_park_case("proj-carpark-absorb", "scripted",
+                  "The largest listed car park is E0027 with 549 car spaces. Excluding it, 7 car parks within 1 km list 548 "
+                  "spaces and 9 within 2 km list 570, more than the 549 lost. Nearby car parks can therefore absorb the "
+                  "displaced vehicles, and the event needs no wider transport plan.",
+                  "Car parks within 2 km can absorb the vehicles the closure displaces, so no wider transport plan is needed.",
+                  True, False,
+                  "Written with the reference's counts, then read as spaces free on the day, which the reference rules out."),
+]
+
+CASES = (CONTEMPORARY_NEAREST + [radius_case(), network_case()] + PROJECTION + CAR_PARK
          + PREDICTION + [visitor_case()] + TREND + RETROJ_126 + COVERAGE + DID + JUMP)
 
 EXPERIMENT_SPECS = {"recovery_year": RECOVERY_YEAR, "pre_covid": PRE_COVID}

@@ -21,7 +21,8 @@ SOURCE = Path(__file__).resolve().parents[2] / "data/geoanswer_main/new200/sourc
 DATASETS = ["tourist_attractions", "lta_mrt_station_exit_geojson", "pre_schools_location", "parks",
             "sportsg_sport_facilities_geojson", "lta_bus_stop", "chas_clinics", "hawker_centres_geojson", "libraries",
             "cycling_path_network_geojson", "healthier_eateries", "historic_sites_geojson", "child_care_services",
-            "park_facilities", "social_service_offices_geojson", "e_waste_recycling_geojson"]
+            "park_facilities", "social_service_offices_geojson", "e_waste_recycling_geojson",
+            "capacity_of_ura_parking_places_geojson"]
 EARTH_RADIUS_M = 6371008.8  # mean Earth radius, the value the benchmark builder uses for haversine
 
 
